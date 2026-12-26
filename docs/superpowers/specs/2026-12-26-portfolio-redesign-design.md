@@ -20,8 +20,9 @@ Line under it: "I build AI systems people can rely on, from how they see to what
 | rules | Answer to rules | Does it hold up where mistakes are costly? |
 
 ## Pages
-Home, Work, Research, Experience, About, Contact (with resume download), one case-study page per
-project, a Before and after page, and a chat panel on every page. No separate Resume or Chat page.
+Home (ending in a chatbot section), Work, Research, Experience, About, Resume (shown on the page,
+with PDF download), Contact, one case-study page per project, a Before and after page, and a chat
+panel on every page. No separate Chat page.
 
 ## Case study, in order
 Hook, Problem, What you built (diagram, 3 to 5 decisions), Results (2 or 3 headline numbers, then
@@ -61,3 +62,11 @@ About gets a "Beyond the work" section: traits and things the owner likes, in th
 Both sites stay openable. The old one is served as a static copy at `/v1`. A "Before and after"
 page compares the two and shows how the site changed, with recordings of both
 (`docs/evolution/v1.gif` was recorded from the old code on 2026-12-26).
+
+## Decisions of 2026-12-26
+- Design A (the A2 draft), with no project name labels on the 3D project map.
+- `vercel.json` may be replaced.
+- The Real Brokerage: "increased retrieval accuracy by 11%" (not query latency).
+- About, Resume and the chatbot are their own sections.
+- Colour theme: not picked yet. Candidates in `prototypes/themes.html`: navy + cyan, graphite +
+  amber, violet + mint, black with one colour per chapter.

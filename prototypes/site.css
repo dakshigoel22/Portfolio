@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+html{background:var(--dark)}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 70% 0%,var(--glow),var(--deep) 60%,var(--dark))}
+body{margin:0;color:var(--foam);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.03em}
+h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin-top:64px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--accent)}
+.top{display:flex;flex-wrap:wrap;gap:6px 22px;padding:18px clamp(20px,5vw,64px);font:700 15px Sora,sans-serif}
+.top a{color:var(--foam);text-decoration:none;opacity:.75}.top a[aria-current]{opacity:1;border-bottom:3px solid var(--accent)}.top b{margin-right:auto}
+.page{max-width:1040px;margin:auto;padding:24px clamp(20px,5vw,40px) 130px}
+.card{background:var(--foam);color:var(--ink);border-radius:4px;padding:18px 22px}
+.card h3{font-size:19px;margin-bottom:6px}.card p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.btn{display:inline-block;background:var(--accent);color:var(--ink);font:700 15px Sora,sans-serif;padding:11px 18px;border-radius:4px;border:0;text-decoration:none;cursor:pointer}
+.mute{color:var(--mute);font-size:16px}
+.chat{background:var(--foam);color:var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.chat .log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.chat .msg{padding:10px 14px;border-radius:8px;background:#0000000d;align-self:flex-start;max-width:92%}
+.chat .me{background:var(--ink);color:var(--foam);align-self:flex-end}
+.chat .msg a{color:var(--strong);font-weight:600}
+.chat .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chat button,.chat input{font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;background:none;color:var(--ink)}
+.chat button{cursor:pointer}.chat form{display:flex;gap:6px}.chat input{flex:1;min-width:0;font-weight:400}
+.chat small{opacity:.7;font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9}
+.panel{position:fixed;right:12px;bottom:72px;z-index:9;width:min(380px,calc(100vw - 24px));box-shadow:0 12px 40px #000a}
+.panel[hidden]{display:none}

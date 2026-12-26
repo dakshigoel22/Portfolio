@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour themes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="theme.js"></script><link rel="stylesheet" href="site.css">
+<style>.page{max-width:none}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+figure{margin:0}figcaption{display:flex;justify-content:space-between;gap:8px;font:700 15px Sora,sans-serif;padding:0 0 8px}
+.frame{position:relative;aspect-ratio:1100/760;overflow:hidden;border:2px solid var(--mute);border-radius:6px}.frame iframe{position:absolute;top:0;left:0;width:1100px;height:760px;border:0;transform-origin:0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.tabs button{font:700 14px Sora,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--foam);background:none;color:var(--foam);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--foam);color:var(--ink)}
+@media(min-width:1700px){.tiles{grid-template-columns:repeat(4,1fr)}}@media(max-width:700px){.tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}figure{flex:0 0 92%;scroll-snap-align:start;min-width:0}}</style></head>
+<body data-page="Themes"><main class="page"><h2 style="margin-top:0">Design A in four colour themes</h2>
+<div class="tabs" id="v"></div><div class="tiles" id="t"></div></main>
+<script>
+var KEYS=["navy","amber","violet","black"],frames=[];
+KEYS.forEach(function(k){var f=document.createElement("figure");f.innerHTML="<figcaption>"+THEMES[k].name+"</figcaption><div class=frame><iframe title='"+THEMES[k].name+"'></iframe></div>";t.appendChild(f);frames.push(f.querySelector("iframe"))});
+function fit(){frames.forEach(function(f){f.style.transform="scale("+f.parentNode.clientWidth/1100+")"})}
+addEventListener("resize",fit);fit();
+[["Home",""],["See","-see"],["Know","-know"],["Act","-act"],["Check","-check"],["Rules","-rules"]].forEach(function(o){var b=document.createElement("button");b.textContent=o[0];
+  b.onclick=function(){[].forEach.call(v.children,function(x){x.setAttribute("aria-pressed",x===b)});frames.forEach(function(f,i){var n=f.cloneNode();n.src="a2-deep-water.html#theme-"+KEYS[i]+o[1];f.parentNode.replaceChild(n,f);frames[i]=n});fit()};v.appendChild(b)});
+v.children[0].click();
+</script></body></html>

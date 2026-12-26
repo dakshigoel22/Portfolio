@@ -23,8 +23,7 @@ header{position:fixed;top:0;left:0;padding:20px clamp(20px,6vw,88px);font-family
 <canvas id="c" aria-label="Map of projects in five clusters. The same projects are listed below."></canvas>
 <header>Dakshi Goel</header>
 <main id="m"><section><h1 id="h"></h1><p id="s"></p><p style="color:var(--mute)">Drag the map to turn it. Scroll to visit each chapter.</p></section></main>
-<div id="tip"></div>
-<script src="content.js"></script><script src="switch.js"></script>
+<script src="content.js"></script>
 <script>
 var COL={see:"#5fd4e8",know:"#8be39b",act:"#ffc857",check:"#ff9a7e",rules:"#cbaaff"};
 h.textContent=HEADLINE;s.textContent=SUB;
@@ -60,7 +59,6 @@ function frame(t){
     ctx.globalAlpha=dim?.25:1;ctx.shadowColor=a.n.col;ctx.shadowBlur=18;ctx.fillStyle=a.n.col;ctx.beginPath();ctx.arc(a.q.x,a.q.y,r,0,7);ctx.fill();ctx.shadowBlur=0;
     if(mouse&&Math.hypot(mouse[0]-a.q.x,mouse[1]-a.q.y)<r+10)hit=a});
   ctx.globalAlpha=1;
-  if(hit){tip.style.display="block";tip.innerHTML="<b>"+hit.n.p.t+"</b><br>"+hit.n.p.r;tip.style.left=Math.min(hit.q.x+14,W-240)+"px";tip.style.top=hit.q.y+14+"px"}else tip.style.display="none";
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script></body></html>

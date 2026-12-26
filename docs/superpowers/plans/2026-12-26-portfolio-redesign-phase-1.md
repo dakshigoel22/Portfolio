@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A working Next.js site with Home, Experience, About, Contact, navigation and one sample case study.
+**Goal:** A working Next.js site with Home, Experience, About, Resume, Contact, navigation and one sample case study.
 
 **Architecture:** Replace the Create React App at the repo root with a statically rendered Next.js App Router app. Projects are MDX files validated at build time; pages read them through one loader.
 
@@ -42,13 +42,14 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 - A project with no role, deck or demo: the section is absent, with no empty heading.
 - Opening or refreshing a deep link such as `/v1/experience`: the old page loads, not a 404.
 - A 360px-wide phone: navigation is reachable and nothing scrolls sideways.
-- Old links `/project`, `/resume`, `/chat`: redirect to `/work`, `/contact`, `/`.
+- Old links `/project` and `/chat`: redirect to `/work` and `/#ask`; `/resume` still works.
 
 ## Before Task 1
 
-- [ ] The owner has picked a direction: note the file here: `prototypes/a2-deep-water.html` (draft, awaiting approval)
-- [ ] The owner has agreed to replace `vercel.json` (CLAUDE.md lists it under "Do Not Change"; its
-      CRA settings would break a Next.js build).
+- [x] Direction: A, as drafted in `prototypes/a2-deep-water.html`, `about.html`, `resume.html` and
+      `case-study.html`. No project name labels on the 3D map (phase 3).
+- [x] The owner agreed to replace `vercel.json` (2026-12-26).
+- [ ] Colour theme picked from `prototypes/themes.html`: ________
 
 ---
 
@@ -76,7 +77,7 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 
 - [ ] Copy the images worth keeping from `src/Assets/` (company logos, `myImg.png`, `Projects/*`) to `public/images/`.
 - [ ] Replace dependencies with the Tech Stack versions; `vercel.json` becomes `{"framework": "nextjs"}`.
-- [ ] Add `redirects()` to `next.config.ts`: `/project` to `/work`, `/resume` to `/contact`, `/chat` to `/`.
+- [ ] Add `redirects()` to `next.config.ts`: `/project` to `/work`, `/chat` to `/#ask`.
 - [ ] Add a rewrite from `/v1/:path*` to `/v1/index.html` (existing files under `public/v1/` are served first).
 - [ ] Run `npm install && npm run typecheck && npm run build`. Expected: all exit 0.
 - [ ] Commit: `build: replace CRA with Next.js app`
@@ -98,7 +99,7 @@ expect(CHAPTERS[4].name).toBe("Answer to rules");
 - [ ] Run `npm test`. Expected: FAIL, module not found.
 - [ ] Implement `lib/chapters.ts`. Run `npm test`. Expected: PASS.
 - [ ] Take colours and fonts from the chosen prototype's `<style>` into `@theme` in `globals.css`; load fonts with `next/font/google`.
-- [ ] Header links: Work, Research, Experience, About, Contact. They wrap on narrow screens (no hamburger script).
+- [ ] Header links: Work, Research, Experience, About, Resume, Contact. They wrap on narrow screens (no hamburger script).
 - [ ] Research is a phase 2 page: `app/research/page.tsx` lists the IEEE TAI paper and MIGARS 2024 from the current `Projects.js`.
 - [ ] Run `npm run build`. Expected: exit 0. Commit: `feat: design tokens and site chrome`
 
@@ -128,7 +129,7 @@ expect(() => getProjects("tests/fixtures/bad")).toThrow(/broken\.mdx/);
 The fixture has `chapter: knwo`.
 - [ ] Run `npm test`. Expected: FAIL.
 - [ ] Implement with gray-matter and a strict zod schema; the slug is the file name.
-- [ ] Write the sample file: hook "A 0.6B model that answers only when the evidence supports it"; results "42.8 → 58.9" (balanced accuracy) and "97.3%" (abstention on HotpotQA). Write problem and body from the ZERO-BLUFF-RAG repo only (add the repo to the session); no `role` until the owner gives it.
+- [ ] Write the sample file: hook "A 0.6B model that answers only when the evidence supports it"; results "42.8 → 58.9" (balanced accuracy) and "97.3%" (abstention on HotpotQA). Write problem and body from the ZERO-BLUFF-RAG repo only (add the repo to the session); `role` from the final deck's Contributions slide: reward design and novelty, hyperparameter setup, R1 GRPO experiment, validation and results. `prototypes/case-study.html` has the drafted text.
 - [ ] Run `npm test`. Expected: PASS. Commit: `feat: project content model`
 
 ### Task 4: Case-study page
@@ -156,11 +157,13 @@ The fixture has `chapter: knwo`.
 - Produces: `EXPERIENCE: {role: string; company: string; start: string; end?: string; location: string; points: string[]; stack: string[]}[]`, newest first, dates as `YYYY-MM`.
 
 - [ ] Test: `start` values are in descending order and the first entry is `Teaching Assistant`. Run; expected FAIL.
-- [ ] Move the five roles from `git show main:src/components/Experience/Experience.js` with the same wording. Before committing, ask the owner about The Real Brokerage's "+11%": the site says query latency fell 11%, the plan doc says retrieval accuracy rose 11%.
+- [ ] Move the five roles from `git show main:src/components/Experience/Experience.js` with the same wording. One change: The Real Brokerage point reads "increased retrieval accuracy by 11%". The resume PDF still says latency; ask the owner for an updated PDF.
 - [ ] Home: headline, sub-line, 3 results ("97.3%" abstention on HotpotQA, "31.83 dB" PSNR, "2nd of 9,000+" Flipkart Grid), featured projects, static hero (3D is phase 3).
 - [ ] About: the plan doc's "About, opening" paragraph minus anything awaiting clearance; leave the personal "why" out until the owner writes it.
 - [ ] About, "Beyond the work": 3 or 4 traits or interests in the owner's words. Ask for them; the section is absent until then.
-- [ ] Contact: resume download, dakshi22@umd.edu, GitHub `dakshigoel22`, LinkedIn `/in/dakshi-iit/`.
+- [ ] Resume (`app/resume/page.tsx`): page images of `public/Resume_DakshiGoel.pdf` in `public/images/`, plus a download link to the PDF.
+- [ ] Home ends with a `#ask` section introducing Dakshi AI; the working chat and the panel on every page are phase 4, so say "coming soon" until then.
+- [ ] Contact: a link to Resume, dakshi22@umd.edu, GitHub `dakshigoel22`, LinkedIn `/in/dakshi-iit/`.
 - [ ] Run `npm test && npm run typecheck && npm run build`. Expected: all pass. Commit: `feat: core pages`
 
 ### Task 6: Before and after page
