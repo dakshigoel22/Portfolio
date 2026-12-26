@@ -22,7 +22,7 @@ Each later phase gets its own plan when it starts.
 | 3. 3D layer | Constellation hero, scroll camera, underwater scene, reward ribbons, agent graphs, point cloud | Lighthouse mobile 90+, likes the motion | One exported VGGT point cloud (else videos) |
 | 4. Chatbot v2 | Claude API route, index rebuilt per deploy, site actions, recruiter mode, rate limit, spend cap, 30 test questions | Passes tests, tries it | API key in Vercel, monthly cap |
 | 5. Decks and images | Story decks, cover images | Approves image style first | Higgsfield or free models |
-| 6. Launch | SEO, share previews, analytics, accessibility pass | Says "go live" | Domain choice |
+| 6. Launch | Recording of the new site on the Before and after page, SEO, share previews, analytics, accessibility pass | Says "go live" | Domain choice |
 
 Phases 3, 4 and 5 are independent once phase 2 is done.
 
@@ -40,6 +40,7 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 - A project file with missing or misspelled frontmatter: the build fails and names the file.
 - An unknown `/work/<slug>`: a 404 page, not a crash.
 - A project with no role, deck or demo: the section is absent, with no empty heading.
+- Opening or refreshing a deep link such as `/v1/experience`: the old page loads, not a 404.
 - A 360px-wide phone: navigation is reachable and nothing scrolls sideways.
 - Old links `/project`, `/resume`, `/chat`: redirect to `/work`, `/contact`, `/`.
 
@@ -50,6 +51,18 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
       CRA settings would break a Next.js build).
 
 ---
+
+### Task 0: Preserve the old site (before anything is deleted)
+
+**Files:**
+- Create: `public/v1/` (static build of the old site), `docs/evolution/README.md`
+- Already there: `docs/evolution/v1.gif`, `docs/evolution/v1-home.png`
+
+- [ ] In a temporary copy of `main`, add `basename={process.env.PUBLIC_URL}` to the `Router` in `src/App.js`, and prefix root-relative links (`href="/project"`, `href="/resume"`) with it.
+- [ ] Build with `PUBLIC_URL=/v1 GENERATE_SOURCEMAP=false CI=false npm run build`; copy `build/` to `public/v1/`.
+- [ ] Remove the Chat route and nav link from the copy (its API changes in phase 4). Add a fixed "This is my previous site. See the new one" link to `/`.
+- [ ] `docs/evolution/README.md`: the source commit (`git rev-parse origin/main`) and the build command, so the copy can be rebuilt. The full old code stays in git history.
+- [ ] Serve the folder and check every old route under `/v1` renders. Commit: `feat: keep the previous site at /v1`
 
 ### Task 1: Next.js scaffold
 
@@ -64,6 +77,7 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 - [ ] Copy the images worth keeping from `src/Assets/` (company logos, `myImg.png`, `Projects/*`) to `public/images/`.
 - [ ] Replace dependencies with the Tech Stack versions; `vercel.json` becomes `{"framework": "nextjs"}`.
 - [ ] Add `redirects()` to `next.config.ts`: `/project` to `/work`, `/resume` to `/contact`, `/chat` to `/`.
+- [ ] Add a rewrite from `/v1/:path*` to `/v1/index.html` (existing files under `public/v1/` are served first).
 - [ ] Run `npm install && npm run typecheck && npm run build`. Expected: all exit 0.
 - [ ] Commit: `build: replace CRA with Next.js app`
 
@@ -145,11 +159,27 @@ The fixture has `chapter: knwo`.
 - [ ] Move the five roles from `git show main:src/components/Experience/Experience.js` with the same wording. Before committing, ask the owner about The Real Brokerage's "+11%": the site says query latency fell 11%, the plan doc says retrieval accuracy rose 11%.
 - [ ] Home: headline, sub-line, 3 results ("97.3%" abstention on HotpotQA, "31.83 dB" PSNR, "2nd of 9,000+" Flipkart Grid), featured projects, static hero (3D is phase 3).
 - [ ] About: the plan doc's "About, opening" paragraph minus anything awaiting clearance; leave the personal "why" out until the owner writes it.
+- [ ] About, "Beyond the work": 3 or 4 traits or interests in the owner's words. Ask for them; the section is absent until then.
 - [ ] Contact: resume download, dakshi22@umd.edu, GitHub `dakshigoel22`, LinkedIn `/in/dakshi-iit/`.
 - [ ] Run `npm test && npm run typecheck && npm run build`. Expected: all pass. Commit: `feat: core pages`
 
-### Task 6: Verify the Review Focus and share the preview
+### Task 6: Before and after page
+
+**Files:**
+- Create: `app/before-and-after/page.tsx`, `content/evolution.ts`, `tests/evolution.test.ts`, `public/images/v1.gif`, `public/images/v1-home.png`
+- Modify: `components/Footer.tsx` (link to the page)
+
+**Interfaces:**
+- Produces: `CHANGES: { aspect: string; before: string; after: string }[]`
+
+- [ ] Test: `CHANGES.map(c => c.aspect)` equals `["Headline","Home page","Organisation","Projects","Technology"]`. Run; expected FAIL.
+- [ ] Rows: headline ("AI Engineer / ML Researcher" to the new headline); home (split face hero to particle story); organisation (research and recent works to five chapters); projects (10 cards to a case study each, with the count that actually ships); technology (Create React App to Next.js).
+- [ ] Show `v1-home.png` with a "Play" button that swaps in the GIF, and an "Open the old site" link to `/v1`. The new site's recording is added in phase 6.
+- [ ] Run `npm test && npm run build`. Expected: pass. Commit: `feat: before and after page`
+
+### Task 7: Verify the Review Focus and share the preview
 
 - [ ] Run `npm run build && npx next start`. With Playwright at 360px and 1280px, visit every page: `scrollWidth <= innerWidth`, no console errors.
+- [ ] Load `/v1` and `/v1/experience` directly: both show the old site.
 - [ ] Check `/work/nope` returns 404 and the three old links redirect.
 - [ ] Push the branch; give the owner the Vercel preview link and 2 or 3 things to look at.

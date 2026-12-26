@@ -21,7 +21,7 @@ Line under it: "I build AI systems people can rely on, from how they see to what
 
 ## Pages
 Home, Work, Research, Experience, About, Contact (with resume download), one case-study page per
-project, and a chat panel on every page. No separate Resume or Chat page.
+project, a Before and after page, and a chat panel on every page. No separate Resume or Chat page.
 
 ## Case study, in order
 Hook, Problem, What you built (diagram, 3 to 5 decisions), Results (2 or 3 headline numbers, then
@@ -44,3 +44,20 @@ table or chart), Demo, Deck, Your role and team, Stack and links.
 The lines of A (Deep water, its animation) with the text clarity of C (large chapter names, the trust
 question, plain project cards, a chapter rail). Draft: `prototypes/a2-deep-water.html`. 3D ideas are
 still being brainstormed.
+
+## Principles and shapes (added 2026-12-26, draft in the A2 prototype)
+| Chapter | Principle | Shape the particles form | Labels |
+|---|---|---|---|
+| See | Plato's cave (paraphrase) | A fish sharpening out of murk | murky input, restored |
+| Know | Confucius, Analects 2.17 (Legge) | A book, one line tied to the answer | answer, evidence |
+| Act | Aristotle, Nicomachean Ethics (paraphrase) | A path through plan and a turning gear | request, plan, use a tool, reply |
+| Check | Feynman, 1974 | A magnifying glass over lines of code | bug found |
+| Answer to rules | Hippocrates, Epidemics I (Jones) | A pair of scales | the answer, the rules |
+
+## More than projects
+About gets a "Beyond the work" section: traits and things the owner likes, in the owner's own words.
+
+## Keeping the previous version
+Both sites stay openable. The old one is served as a static copy at `/v1`. A "Before and after"
+page compares the two and shows how the site changed, with recordings of both
+(`docs/evolution/v1.gif` was recorded from the old code on 2026-12-26).
