@@ -3,16 +3,16 @@
 <title>Case study: Zero-Bluff RAG</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script src="theme.js"></script><link rel="stylesheet" href="site.css">
-<style>.cover{display:block;width:100%;border-radius:6px;background:var(--dark)}
+<style>.cover{display:block;width:100%;border-radius:18px;background:#0d0e12;border:1px solid #ffffff1c;--accent:var(--know)}.cover path{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}.cover circle{animation:beat 1.8s ease-in-out infinite;transform-origin:860px 182px}@keyframes beat{50%{transform:scale(1.18)}}
+.page{--c:var(--know)}.bar{transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:20px 0}.nums b{display:block;font:700 clamp(40px,5vw,60px)/1.1 Sora,sans-serif;color:var(--accent)}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr auto 1fr;gap:8px;align-items:stretch}.flow .card{text-align:center;display:flex;flex-direction:column;justify-content:center}.flow i{align-self:center;font-style:normal;color:var(--accent);font-size:26px}
-.flow i::before{content:"→"}.reward{margin:10px 0 0;border:2px solid var(--accent);border-radius:4px;padding:12px 16px;text-align:center}
-.bars{display:grid;grid-template-columns:minmax(110px,170px) 1fr 56px;gap:8px 12px;align-items:center;font-size:16px}.bar{height:18px;background:var(--mute);border-radius:0 4px 4px 0;opacity:.55}.bar.win{background:var(--accent);opacity:1}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr auto 1fr;gap:8px;align-items:stretch}.flow .card{text-align:center;display:flex;flex-direction:column;justify-content:center}.flow i{align-self:center;position:relative;width:34px;height:3px;background:#ffffff2b}.flow i::after{content:"";position:absolute;top:-4px;left:0;width:11px;height:11px;border-radius:50%;background:var(--know);box-shadow:0 0 12px var(--know);animation:go 1.6s linear infinite}@keyframes go{to{left:calc(100% - 11px)}}.gates{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}.gate{flex:1;min-width:180px;border:2px solid #ffffff26;border-radius:14px;padding:16px;text-align:center;transition:border-color .3s,background .3s}.gate svg{font-size:30px}.gate b{display:block;font:700 16px Sora,sans-serif;margin:6px 0 0}.gate.ok{border-color:var(--know);background:#8be39b1f;color:var(--know)}.gate.no{border-color:var(--check);background:#ff9a7e1f;color:var(--check)}.verdict{font:700 22px Sora,sans-serif;margin-top:14px}
+.bars{display:grid;grid-template-columns:minmax(110px,170px) 1fr 56px;gap:8px 12px;align-items:center;font-size:16px}.bar{height:18px;background:#5b6068;border-radius:0 9px 9px 0}.bar.win{background:var(--know)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:600 15px "Source Sans 3",sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--foam);background:none;color:var(--foam);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--foam);color:var(--ink)}
-.chips span{display:inline-block;border:1px solid var(--mute);border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;font-size:15px}
-@media(max-width:760px){.flow{grid-template-columns:1fr}.flow i{justify-self:center}.flow i::before{content:"↓"}}</style></head>
-<body data-page="Case study"><nav class="top"></nav><main class="page">
-<p class="mute">Know: are its answers grounded in real evidence?</p>
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow i{justify-self:center}.flow i{width:3px;height:30px}.flow i::after{left:-4px;animation-name:down}@keyframes down{from{top:0}to{top:calc(100% - 11px)}}}</style></head>
+<body data-page="Case study"><div class="bar-top"></div><nav class="top"></nav><main class="page">
+<p class="chip"><i data-i="BookOpen"></i>Know: are its answers grounded in real evidence?</p>
+<p class="mute" hidden>Know: are its answers grounded in real evidence?</p>
 <h1>A 0.6B model that answers only when the evidence supports it</h1>
 <p>Zero-Bluff RAG, an MSML635 group project on reward design for grounded answering and abstention.</p>
 <svg class="cover" viewBox="0 0 960 360" role="img" aria-label="Illustration: five passages, one supports the answer and passes through a gate">
@@ -23,31 +23,35 @@
 <circle cx="860" cy="182" r="34" fill="var(--accent)"/>
 <g stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 8" fill="none"><path d="M310 54C420 54 430 100 490 118"/><path d="M310 310C420 310 430 264 490 246"/></g></svg>
 <p class="mute">Cover illustration.</p>
-<h2>Problem</h2>
+<h2 style="--c:var(--check)"><span class="ic"><i data-i="Target"></i></span>Problem</h2>
 <p>A retrieval system can get noisy or missing evidence and still answer with confidence. It may invent facts, quote text that is not in the passages, or fail to refuse when it should.</p>
-<h2>What I built with my team</h2>
+<h2 style="--c:var(--see)"><span class="ic"><i data-i="Layers"></i></span>What I built with my team</h2>
 <p>We fine-tuned Qwen3-0.6B with reinforcement learning so it quotes real evidence, and abstains when the passages do not support an answer.</p>
 <div class="flow"><div class="card"><h3>HotpotQA</h3><p>Answerable and unanswerable questions</p></div><i></i><div class="card"><h3>Retrieval</h3><p>Dense top-5 passages</p></div><i></i><div class="card"><h3>Training</h3><p>Qwen3-0.6B + LoRA, with GRPO or DAPO</p></div><i></i><div class="card"><h3>Evaluation</h3><p>Metrics and an evidence audit</p></div></div>
-<div class="reward">The reward scores every sampled answer: is the format valid, is the quote real, was answering or abstaining the right call?</div>
-<h2>Key decisions</h2>
-<div class="grid"><div class="card"><h3>Penalise bluffing</h3><p>R1 gives a negative reward for citing evidence on an unanswerable question.</p></div><div class="card"><h3>Hard gates</h3><p>R2 gives zero if format, quote or the answer-or-abstain choice fails.</p></div><div class="card"><h3>A second optimiser</h3><p>DAPO, compared against GRPO on the same data.</p></div></div>
-<h2>Results</h2>
-<div class="nums"><div><b>42.8 → 58.9</b>balanced accuracy, no RL to best run</div><div><b>97.3%</b>abstention on unanswerable questions</div></div>
+<h2 style="--c:var(--rules)"><span class="ic"><i data-i="Shield"></i></span>Try the reward gates</h2>
+<p>R2 gives a sampled answer nothing unless it passes every gate. Pick an answer and watch.</p>
+<div class="tabs" id="gt"></div>
+<div class="gates"><div class="gate" id="g0"><i data-i="FileText"></i><b>Format is valid</b></div><div class="gate" id="g1"><i data-i="Search"></i><b>Quote is in the passages</b></div><div class="gate" id="g2"><i data-i="Compass"></i><b>Right call: answer or abstain</b></div></div>
+<p class="verdict" id="vd" aria-live="polite"></p>
+<h2 style="--c:var(--act)"><span class="ic"><i data-i="Zap"></i></span>Key decisions</h2>
+<div class="grid"><div class="card reveal" style="--c:var(--check)"><h3><i data-i="X"></i>Penalise bluffing</h3><p>R1 gives a negative reward for citing evidence on an unanswerable question.</p></div><div class="card reveal" style="--c:var(--act)"><h3><i data-i="Shield"></i>Hard gates</h3><p>R2 gives zero if format, quote or the answer-or-abstain choice fails.</p></div><div class="card reveal" style="--c:var(--rules)"><h3><i data-i="Cpu"></i>A second optimiser</h3><p>DAPO, compared against GRPO on the same data.</p></div></div>
+<h2 style="--c:var(--know)"><span class="ic"><i data-i="Trophy"></i></span>Results</h2>
+<div class="nums reveal"><div><b><span data-n="42.8">42.8</span> → <span data-n="58.9">58.9</span></b>balanced accuracy, no RL to best run</div><div><b><span data-n="97.3">97.3</span>%</b>abstention on unanswerable questions</div></div>
 <div class="tabs" id="mt"></div><div class="bars" id="bars"></div>
 <p class="mute">HotpotQA validation, dense top-5 retrieval, single seed. The top runs are within noise of each other.</p>
-<h2>See it decide</h2>
+<h2 style="--c:var(--see)"><span class="ic"><i data-i="Eye"></i></span>See it decide</h2>
 <p>“‘2014 S/S’ is the debut album of a South Korean boy group that was formed by who?”</p>
 <div class="tabs" id="dt"></div><div class="card" id="demo" aria-live="polite"></div>
 <p class="mute">Example taken from the final presentation.</p>
-<h2>Deck</h2>
+<h2 style="--c:var(--rules)"><span class="ic"><i data-i="FileText"></i></span>Deck</h2>
 <p><a class="btn" target="_blank" rel="noreferrer" href="https://github.com/dakshigoel22/ZERO-BLUFF-RAG/blob/main/docs/Final_PRESENTATION_RL_RAG.pptx">Open the final presentation</a></p>
-<h2>My role</h2>
+<h2 style="--c:var(--act)"><span class="ic"><i data-i="User"></i></span>My role</h2>
 <p>I led the reward design and novelty, did the hyperparameter setup, ran the R1 GRPO experiment, and handled validation and results.</p>
 <p class="mute">Team: Chaitanya Bagul (baseline, DAPO setup and runs) and Aadit Maniar (GRPO setup and runs, live demo).</p>
-<h2>Stack and links</h2>
-<p class="chips"><span>Qwen3</span><span>LoRA</span><span>TRL</span><span>GRPO</span><span>DAPO</span><span>HotpotQA</span><span>Colab</span></p>
-<p><a target="_blank" rel="noreferrer" href="https://github.com/dakshigoel22/ZERO-BLUFF-RAG">Code on GitHub</a></p>
-</main><script src="site.js"></script>
+<h2 style="--c:var(--know)"><span class="ic"><i data-i="Tool"></i></span>Stack and links</h2>
+<p class="chips" style="clear:both;max-width:none"><span class="chip"><i data-i="Python"></i>Python</span><span class="chip"><i data-i="Pytorch"></i>PyTorch</span><span class="chip">Qwen3</span><span class="chip">LoRA</span><span class="chip">TRL</span><span class="chip">GRPO</span><span class="chip">DAPO</span><span class="chip">HotpotQA</span><span class="chip">Colab</span></p>
+<p><a class="btn" target="_blank" rel="noreferrer" href="https://github.com/dakshigoel22/ZERO-BLUFF-RAG"><i data-i="Github"></i>Code on GitHub</a></p>
+</main><script src="icons.js"></script><script src="site.js"></script>
 <script>
 var RUNS=["No RL","R0 + GRPO","R1 + GRPO","R2 + GRPO","R1 + DAPO","R2 + DAPO"];
 var M={"Balanced accuracy":[42.78,54.01,58.85,58.74,57.89,58.89],"Abstention":[76.44,89.78,96.89,97.78,96.44,97.33],"Answerable exact match":[9.12,18.25,20.80,19.71,19.34,20.44]};
@@ -55,4 +59,8 @@ function tabs(el,names,fn){names.forEach(function(n,i){var b=document.createElem
 tabs(mt,Object.keys(M),function(k){var v=M[k],max=Math.max.apply(null,v);bars.innerHTML=RUNS.map(function(r,i){return "<span>"+r+"</span><div><div class='bar"+(v[i]===max?" win":"")+"' style='width:"+v[i]+"%'></div></div><span>"+v[i].toFixed(1)+"%</span>"}).join("")});
 var D={"Before RL":"<h3>Wrong</h3><p>Names the band, “WINNER”, instead of the label that formed it.</p>","After RL (R2 + DAPO)":"<h3>Correct, with a source</h3><p>Answers “YG Entertainment” and cites passage 1.</p>"};
 tabs(dt,Object.keys(D),function(k){demo.innerHTML=D[k]});
+var G={"Quotes real evidence":[1,1,1],"Abstains on an unanswerable question":[1,1,1],"Invents a quote":[1,0,1],"Answers when it should abstain":[1,1,0],"Broken tags":[0,1,1]},timers=[];
+tabs(gt,Object.keys(G),function(k){timers.forEach(clearTimeout);var v=G[k],fail=v.indexOf(0);vd.textContent="";[g0,g1,g2].forEach(function(g){g.className="gate"});
+  [g0,g1,g2].forEach(function(g,i){if(fail<0||i<=fail)timers.push(setTimeout(function(){g.className="gate "+(v[i]?"ok":"no")},350*(i+1)))});
+  timers.push(setTimeout(function(){vd.textContent=fail<0?"All gates pass: the answer earns a reward.":"A gate failed: reward is zero."},350*((fail<0?2:fail)+2)))});
 </script></body></html>

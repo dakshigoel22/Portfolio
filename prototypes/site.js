@@ -7,7 +7,7 @@
   ];
   window.makeChat = function (el) {
     el.classList.add("chat");
-    el.innerHTML = '<b>Ask Dakshi AI</b><div class="log" aria-live="polite"><div class="msg">Ask me about Dakshi’s projects, experience or research.</div></div><div class="chips"></div><form><input aria-label="Your question" placeholder="Type a question"><button>Send</button></form><small>Mock-up: only the suggested questions have answers.</small>';
+    el.innerHTML = '<div class="who"><span class="bot"></span>Ask Dakshi AI</div><div class="log" aria-live="polite"><div class="msg">Ask me about Dakshi’s projects, experience or research.</div></div><div class="chips"></div><form><input aria-label="Your question" placeholder="Type a question"><button>Send</button></form><small>Mock-up: only the suggested questions have answers.</small>';
     var log = el.querySelector(".log");
     function say(text, me, href, label) {
       var d = document.createElement("div"); d.className = "msg" + (me ? " me" : ""); d.textContent = text;
@@ -24,16 +24,50 @@
       say(i.value, true); say("The real chatbot will answer this. In the mock-up, try a suggested question."); i.value = "";
     };
   };
+  var I = window.ICONS || {};
+  // swap <i data-i="Name"></i> for the icon
+  window.icons = function (root) { [].forEach.call((root || document).querySelectorAll("i[data-i]"), function (e) { e.outerHTML = I[e.dataset.i] || "" }) };
   var top = document.querySelector("nav.top");
   if (top) {
     var here = document.body.dataset.page;
-    top.innerHTML = "<b>Dakshi Goel</b>" + [["a2-deep-water.html", "Home"], ["about.html", "About"], ["resume.html", "Resume"], ["case-study.html", "Case study"]]
-      .map(function (l) { return '<a href="' + l[0] + '"' + (l[1] === here ? " aria-current=page" : "") + ">" + l[1] + "</a>" }).join("");
+    top.innerHTML = "<b>DG</b>" + [["a2-deep-water.html", "Home", "Home"], ["about.html", "About", "User"], ["resume.html", "Resume", "FileText"], ["case-study.html", "Case study", "Layers"]]
+      .map(function (l) { return '<a href="' + l[0] + '"' + (l[1] === here ? " aria-current=page" : "") + ' aria-label="' + l[1] + '">' + (I[l[2]] || "") + "<span>" + l[1] + "</span></a>" }).join("");
+    var foot = document.createElement("footer");
+    foot.innerHTML = [["https://github.com/dakshigoel22", "Github", "GitHub"], ["https://www.linkedin.com/in/dakshi-iit/", "Linkedin", "LinkedIn"], ["mailto:dakshi22@umd.edu", "Mail", "dakshi22@umd.edu"]]
+      .map(function (l) { return '<a class="chip" target="_blank" rel="noreferrer" href="' + l[0] + '">' + (I[l[1]] || "") + l[2] + "</a>" }).join("");
+    document.body.appendChild(foot);
   }
+  icons();
+  // marquees repeat their content once so the loop has no gap
+  [].forEach.call(document.querySelectorAll(".marquee>div"), function (m) { m.innerHTML += m.innerHTML });
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in");
+      [].forEach.call(e.target.querySelectorAll("[data-n]"), function (n) {
+        var end = +n.dataset.n, dp = (n.dataset.n.split(".")[1] || "").length, t0 = null;
+        if (still) return;
+        requestAnimationFrame(function step(t) { t0 = t0 || t; var q = Math.min(1, (t - t0) / 1300); n.textContent = (end * (1 - Math.pow(1 - q, 3))).toFixed(dp); if (q < 1) requestAnimationFrame(step) });
+      });
+    });
+  }, { threshold: 0.15 });
+  [].forEach.call(document.querySelectorAll(".reveal"), function (e, i) { e.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(e) });
+  // cards tilt toward the pointer and glow under it
+  addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".card"); if (!c || still) return;
+    var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty("--x", x + "px"); c.style.setProperty("--y", y + "px");
+    c.style.transform = "perspective(800px) rotateX(" + (0.5 - y / r.height) * 4 + "deg) rotateY(" + (x / r.width - 0.5) * 4 + "deg)";
+    c.onpointerleave = function () { c.style.transform = "" };
+  });
+  var bar = document.querySelector(".bar-top");
+  if (bar) addEventListener("scroll", function () { bar.style.transform = "scaleX(" + scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ")" }, { passive: true });
+  [].forEach.call(document.querySelectorAll("canvas.face"), window.makeFace || function () {});
   if (window.self !== window.top && window.parent.location.pathname.indexOf("themes") > -1) return;
-  var fab = document.createElement("button"); fab.className = "btn fab"; fab.textContent = "Ask Dakshi AI"; fab.setAttribute("aria-expanded", "false");
+  var fab = document.createElement("button"); fab.className = "btn fab"; var chatIcon = (window.ICONS || {}).MessageCircle || ""; fab.innerHTML = chatIcon + "<span>Ask Dakshi AI</span>"; fab.setAttribute("aria-label", "Ask Dakshi AI"); fab.setAttribute("aria-expanded", "false");
   var panel = document.createElement("div"); panel.className = "panel"; panel.hidden = true;
   var box = document.createElement("div"); panel.appendChild(box);
   fab.onclick = function () { panel.hidden = !panel.hidden; fab.setAttribute("aria-expanded", String(!panel.hidden)) };
   document.body.appendChild(panel); document.body.appendChild(fab); window.makeChat(box);
+  [].forEach.call(document.querySelectorAll(".bot"), function (b) { b.innerHTML = (window.ICONS || {}).MessageCircle || "" });
 })();

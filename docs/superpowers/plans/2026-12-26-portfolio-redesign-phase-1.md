@@ -49,7 +49,7 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 - [x] Direction: A, as drafted in `prototypes/a2-deep-water.html`, `about.html`, `resume.html` and
       `case-study.html`. No project name labels on the 3D map (phase 3).
 - [x] The owner agreed to replace `vercel.json` (2026-12-26).
-- [ ] Colour theme picked from `prototypes/themes.html`: ________
+- [x] Colour theme picked from `prototypes/themes.html`: black base, one colour per chapter. Page designs follow the prototypes (face on About only).
 
 ---
 

@@ -3,28 +3,43 @@
 <title>About</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script src="theme.js"></script><link rel="stylesheet" href="site.css">
-<style>.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end}.hero img{width:100%;max-width:300px;justify-self:end;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 75%;background:#fff;border:6px solid var(--accent)}
-.hero p{font-size:21px}ol.path{list-style:none;padding:0;border-left:3px solid var(--accent)}ol.path li{padding:0 0 18px 20px;position:relative}ol.path li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--accent)}ol.path b{display:block}
-.todo{border:2px dashed var(--mute);border-radius:4px;padding:18px 22px;color:var(--mute)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{justify-self:start;max-width:220px}}</style></head>
-<body data-page="About"><nav class="top"></nav><main class="page">
+<style>.path{list-style:none;padding:0;margin:0;position:relative}
+.path::before,.path::after{content:"";position:absolute;left:33px;top:10px;bottom:10px;width:3px;background:#ffffff1f}
+.path::after{background:linear-gradient(var(--see),var(--know),var(--act),var(--rules));transform-origin:top;transform:scaleY(var(--p,0))}
+.path li{position:relative;z-index:1;display:flex;gap:20px;align-items:center;margin-bottom:16px}
+.path .logo{box-shadow:0 0 0 6px var(--deep)}.path .card{flex:1}
+.todo{border:2px dashed #ffffff44;border-radius:14px;padding:20px 22px;color:var(--mute);display:flex;gap:14px;align-items:center}.todo svg{font-size:30px;color:var(--c)}
+.big{font-size:21px}</style></head>
+<body data-page="About"><div class="bar-top"></div><nav class="top"></nav><main class="page">
 <div class="hero"><div><h1>I care whether a model knows its limits.</h1>
-<p>I’ve worked on AI at every stage of the pipeline: models that restore murky underwater images, retrieval that keeps answers grounded, agents that call tools and book tables, benchmarks that test security tools, and a complaint system built around financial regulators’ rules.</p>
-<p>The common thread is reliability. I care less about what a model can do on a good day than about whether it knows its limits on a bad one.</p></div>
-<img src="img/portrait.png" alt="Portrait of Dakshi Goel"></div>
-<h2>How I got here</h2>
-<ol class="path">
-<li><b>IIT Jammu, 2020 to 2024</b>B.Tech in Electrical Engineering and Computer Science</li>
-<li><b>LTIMindtree and Infineon, 2023</b>Machine learning and AI innovation internships in Bangalore</li>
-<li><b>Mozrest and The Real Brokerage, 2023 to 2025</b>Agentic chatbots, forecasting, and retrieval accuracy up 11%</li>
-<li><b>University of Maryland, 2025 to 2027</b>M.S. in Data Science, research on underwater 3D vision, teaching assistant</li>
+<p class="big">I’ve worked on AI at every stage of the pipeline: models that restore murky underwater images, retrieval that keeps answers grounded, agents that call tools and book tables, benchmarks that test security tools, and a complaint system built around financial regulators’ rules.</p>
+<p class="big">The common thread is reliability. I care less about what a model can do on a good day than about whether it knows its limits on a bad one.</p></div>
+<div><canvas class="face" role="img" aria-label="3D dot portrait of Dakshi Goel"></canvas><p style="text-align:center"><span class="say">Hi, I’m Dakshi. Move your cursor.</span></p></div></div>
+
+<div class="stats reveal"><div class="card" style="--c:var(--see)"><b><span data-n="31.83">31.83</span> dB</b><span>PSNR, underwater enhancement</span></div><div class="card" style="--c:var(--know)"><b><span data-n="97.3">97.3</span>%</b><span>abstention, Zero-Bluff RAG</span></div><div class="card" style="--c:var(--act)"><b>2nd</b><span>of 9,000+ teams, Flipkart Grid</span></div><div class="card" style="--c:var(--rules)"><b><span data-n="4.0">4.0</span></b><span>GPA at University of Maryland</span></div></div>
+
+<h2 style="--c:var(--know)"><span class="ic"><i data-i="Compass"></i></span>How I got here</h2>
+<ol class="path" id="path">
+<li class="reveal"><img class="logo" src="img/logos/iit.png" alt="IIT Jammu"><div class="card" style="--c:var(--see)"><h3>IIT Jammu, 2020 to 2024</h3><p>B.Tech in Electrical Engineering and Computer Science</p></div></li>
+<li class="reveal"><img class="logo" src="img/logos/lti.png" alt="LTIMindtree"><div class="card" style="--c:var(--know)"><h3>LTIMindtree, 2023</h3><p>Machine learning intern: a code generation model and its chat interface</p></div></li>
+<li class="reveal"><img class="logo" src="img/logos/infineon.svg" alt="Infineon"><div class="card" style="--c:var(--know)"><h3>Infineon, 2023</h3><p>AI innovation intern: question answering over semiconductor datasheets</p></div></li>
+<li class="reveal"><img class="logo" src="img/logos/mozrest.png" alt="Mozrest"><div class="card" style="--c:var(--act)"><h3>Mozrest, 2023 to 2024</h3><p>AI developer: an agentic booking chatbot and sales forecasting</p></div></li>
+<li class="reveal"><img class="logo" src="img/logos/real.png" alt="The Real Brokerage"><div class="card" style="--c:var(--act)"><h3>The Real Brokerage, 2024 to 2025</h3><p>AI product associate: increased retrieval accuracy by 11%</p></div></li>
+<li class="reveal"><img class="logo" src="img/logos/umd.png" alt="University of Maryland"><div class="card" style="--c:var(--rules)"><h3>University of Maryland, 2025 to 2027</h3><p>M.S. in Data Science, underwater 3D research, teaching assistant</p></div></li>
 </ol>
-<h2>Recognition and leading</h2>
+
+<h2 style="--c:var(--act)"><span class="ic"><i data-i="Trophy"></i></span>Recognition and leading</h2>
 <div class="grid">
-<div class="card"><h3>Gold medal</h3><p>Smt. Godavari Devi Award, highest CGPA in Electrical Engineering</p></div>
-<div class="card"><h3>Competitions</h3><p>1st at Inter-IIT Tech Meet, 2nd of 9,000+ teams at Flipkart Grid, winner of the Real Brokerage AI hackathon</p></div>
-<div class="card"><h3>Leading</h3><p>Dance Club Coordinator and Student Head Representative for Career Development Services</p></div>
+<div class="card reveal" style="--c:var(--act)"><h3><i data-i="Medal"></i>Gold medal</h3><p>Smt. Godavari Devi Award, highest CGPA in Electrical Engineering</p></div>
+<div class="card reveal" style="--c:var(--check)"><h3><i data-i="Trophy"></i>Competitions</h3><p>1st at Inter-IIT Tech Meet, 2nd at Flipkart Grid, winner of the Real Brokerage AI hackathon</p></div>
+<div class="card reveal" style="--c:var(--rules)"><h3><i data-i="Users"></i>Leading</h3><p>Dance Club Coordinator and Student Head Representative for Career Development Services</p></div>
 </div>
-<h2>Beyond the work</h2>
-<div class="grid"><div class="todo">A trait you’d like people to know, in your words</div><div class="todo">Something you love doing, such as dance if it still fits</div><div class="todo">What you’re curious about right now</div></div>
-</main><script src="site.js"></script></body></html>
+
+<h2 style="--c:var(--see)"><span class="ic"><i data-i="Tool"></i></span>What I build with</h2>
+<div class="marquee"><div><span class="chip"><i data-i="Python"></i>Python</span><span class="chip"><i data-i="Pytorch"></i>PyTorch</span><span class="chip"><i data-i="Tensorflow"></i>TensorFlow</span><span class="chip"><i data-i="Fastapi"></i>FastAPI</span><span class="chip"><i data-i="Docker"></i>Docker</span><span class="chip"><i data-i="Amazonaws"></i>AWS</span><span class="chip"><i data-i="Postgresql"></i>PostgreSQL</span><span class="chip"><i data-i="Mlflow"></i>MLflow</span><span class="chip"><i data-i="Git"></i>Git</span><span class="chip"><i data-i="Linux"></i>Linux</span><span class="chip"><i data-i="Pandas"></i>Pandas</span><span class="chip"><i data-i="Streamlit"></i>Streamlit</span></div></div>
+
+<h2 style="--c:var(--check)"><span class="ic"><i data-i="Heart"></i></span>Beyond the work</h2>
+<div class="grid"><div class="todo reveal" style="--c:var(--check)"><i data-i="Star"></i>A trait you’d like people to know, in your words</div><div class="todo reveal" style="--c:var(--rules)"><i data-i="Heart"></i>Something you love doing, such as dance if it still fits</div><div class="todo reveal" style="--c:var(--see)"><i data-i="Compass"></i>What you’re curious about right now</div></div>
+</main>
+<script src="icons.js"></script><script src="face-data.js"></script><script src="face.js"></script><script src="site.js"></script>
+<script>addEventListener("scroll",function(){var r=path.getBoundingClientRect();path.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height)))},{passive:true});</script></body></html>

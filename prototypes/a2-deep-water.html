@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--deep);color:var(--foam);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(120% 90% at 72% 10%,var(--glow),var(--deep) 58%,var(--dark))}
+canvas{transition:opacity .4s;position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(120% 90% at 72% 10%,var(--glow),var(--deep) 58%,var(--dark))}
 nav.rail{position:fixed;top:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);background:var(--dark)}
 nav.rail a{color:var(--foam);text-decoration:none;text-align:center;padding:13px 4px 9px;font:700 14px Sora,sans-serif;border-bottom:4px solid transparent;opacity:.65}
 nav.rail a[aria-current]{opacity:1;border-color:var(--c)}
@@ -18,9 +18,10 @@ h1{font-size:clamp(40px,5.4vw,78px);line-height:1.06;letter-spacing:-.025em;marg
 h2{font-size:clamp(52px,7vw,104px);line-height:1;letter-spacing:-.035em;color:var(--c)}
 .ask{font-size:clamp(21px,2vw,27px);line-height:1.35;margin:14px 0 28px}
 .lead{font-size:21px;color:var(--mute);max-width:40ch}
-article{background:var(--foam);color:var(--ink);border-radius:4px;padding:18px 22px;margin-bottom:6px;border-left:8px solid transparent;cursor:default}
-article:hover,article:focus{border-color:var(--c);outline:none}
-article h3{font-size:21px;line-height:1.2;margin-bottom:6px}article p{margin:0 0 8px}article strong{font-weight:600;color:var(--strong)}
+article{margin-bottom:10px;border-left:5px solid var(--c)!important;cursor:default}
+article:focus{border-color:var(--c);outline:none}
+article h3{font-size:21px;line-height:1.2;margin-bottom:6px}article p{margin:0 0 8px}article strong{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--c)}
+section .ic{margin-bottom:16px}section h2{display:block;margin-top:0}.fold{margin-top:22px}
 .creed{margin:0 0 24px;padding-left:16px;border-left:3px solid var(--c);font-size:20px;line-height:1.45}
 .creed cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:6px}
 .tag[hidden],.cap[hidden]{display:none}.tag{position:fixed;z-index:2;transform:translate(-50%,-50%);pointer-events:none;background:var(--foam);color:var(--ink);font:700 13px Sora,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -30,8 +31,10 @@ article h3{font-size:21px;line-height:1.2;margin-bottom:6px}article p{margin:0 0
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
-<main id="m"><section data-s="0"><div class="col"><p class="lead"><a href="about.html">About</a> &nbsp; <a href="resume.html">Resume</a> &nbsp; <a href="case-study.html">Case study</a></p><h1 id="h"></h1><p class="lead" id="s"></p><p class="lead">Scroll to follow one request through five questions.</p></div></section></main>
-<script src="content.js"></script>
+<main id="m"><section data-s="0"><div class="col"><p><span class="say">Hi, I’m Dakshi.</span></p><h1 id="h"></h1><p class="lead" id="s"></p><p class="chips" style="max-width:none"><a class="btn" href="about.html"><i data-i="User"></i>About me</a><a class="btn" href="resume.html"><i data-i="FileText"></i>Resume</a><a class="btn" href="case-study.html"><i data-i="Layers"></i>Case study</a></p>
+<div class="marquee fold"><div><span class="chip"><i data-i="Python"></i>Python</span><span class="chip"><i data-i="Pytorch"></i>PyTorch</span><span class="chip"><i data-i="Fastapi"></i>FastAPI</span><span class="chip"><i data-i="Docker"></i>Docker</span><span class="chip"><i data-i="Amazonaws"></i>AWS</span><span class="chip"><i data-i="Postgresql"></i>PostgreSQL</span><span class="chip"><i data-i="Openai"></i>OpenAI</span><span class="chip"><i data-i="Mlflow"></i>MLflow</span></div></div></div></section></main>
+<div class="bar-top"></div>
+<script src="content.js"></script><script src="icons.js"></script>
 <script>
 var COL=THEME.col;
 var NOTE=["","A shape comes into focus out of murky water.","The answer is tied to a line in the source. No line, no answer.","A request is planned, sent to a tool, then answered.","A lens sweeps the code and catches the bugs.","Every answer is weighed against the rules."];
@@ -47,12 +50,12 @@ var hover=-1;
 CHAPTERS.forEach(function(ch,i){
   var a=document.createElement("a");a.href="#"+ch.id;a.textContent=ch.id==="rules"?"Rules":ch.name;a.style.setProperty("--c",COL[ch.id]);rail.appendChild(a);
   var el=document.createElement("section");el.id=ch.id;el.dataset.s=i+1;el.style.setProperty("--c",COL[ch.id]);
-  el.innerHTML="<div class=col><h2>"+ch.name+"</h2><p class=ask>"+ch.q+"</p><blockquote class=creed>"+CREED[i+1][0]+"<cite>"+CREED[i+1][1]+"</cite></blockquote>"+ch.projects.map(function(p){return "<article tabindex=0><h3>"+p.t+"</h3><p>"+p.h+"</p><strong>"+p.r+"</strong></article>"}).join("")+"</div>";
+  el.innerHTML="<div class=col><span class=ic><i data-i="+{see:"Eye",know:"BookOpen",act:"Tool",check:"Search",rules:"BalanceScale"}[ch.id]+"></i></span><h2>"+ch.name+"</h2><p class=ask>"+ch.q+"</p><blockquote class=creed>"+CREED[i+1][0]+"<cite>"+CREED[i+1][1]+"</cite></blockquote>"+ch.projects.map(function(p){return "<article class='card reveal' tabindex=0><h3>"+p.t+"</h3><p>"+p.h+"</p><strong>"+p.r+"<i data-i=ArrowUpRight></i></strong></article>"}).join("")+"</div>";
   [].forEach.call(el.querySelectorAll("article"),function(x,j){x.onpointerenter=x.onfocus=function(){hover=j};x.onpointerleave=x.onblur=function(){hover=-1}});
   m.appendChild(el)});
 
 var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var N=innerWidth<820?700:1500,TAU=Math.PI*2;
+var N=innerWidth<820?3200:6000,TAU=Math.PI*2;
 function R(i,k){var x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)} // stable random
 function ball(i,cx,cy,cz,r){var a=R(i,1)*TAU,b=Math.acos(2*R(i,2)-1),d=r*Math.cbrt(R(i,3));return [cx+d*Math.sin(b)*Math.cos(a),cy+d*Math.cos(b),cz+d*Math.sin(b)*Math.sin(a)]}
 function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
@@ -63,7 +66,7 @@ function lens(t){return [Math.sin(t*.55)*95,Math.sin(t*.9)*60]}
 function tilt_(t){return Math.sin(t*.6)*.09}
 // Each shape: (particle, time) -> [x, y, z, brightness, colour?, size?]
 var SHAPES=[
- function(i,t){var g=i%5,a=g/5*TAU,p=ball(i,Math.cos(a)*170,(g%2?60:-60),Math.sin(a)*170,i%9?58:16);p[3]=i%9?.5:1;return p},
+ function(i,t){var g=i%5,a=g/5*TAU,p=ball(i,Math.cos(a)*170,(g%2?60:-60),Math.sin(a)*170,i%9?58:16);p[3]=i%9?.6:1;p[4]=ACC[g+1];return p},
  // See: a fish coming out of murk
  function(i,t){var k=i%20,a=R(i,4)*TAU,p;
    if(k<9)p=[Math.cos(a)*130-20,Math.sin(a)*72*(1-.25*Math.max(0,-Math.cos(a))),(R(i,5)-.5)*24];          // outline
@@ -119,6 +122,7 @@ for(var i=0;i<N;i++)cur.push(ball(i,0,0,0,400).concat(0));
 function pick(){var best=0;[].forEach.call(m.children,function(x){if(x.getBoundingClientRect().top<H*.55)best=+x.dataset.s});
   if(best!==scene){scene=best;hover=-1;entered=performance.now()*.001}
   [].forEach.call(rail.children,function(a,j){j===scene-1?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});
+  c.style.opacity=W<=820&&m.children[best].getBoundingClientRect().top<-90?.22:1;
   if(still)requestAnimationFrame(draw)}
 addEventListener("scroll",pick,{passive:true});
 function draw(ms){
@@ -134,9 +138,10 @@ function draw(ms){
     var f=650/(650+z),sx=ox+x*k*f,sy=oy+y*k*f,dx=sx-mouse[0],dy=sy-mouse[1],d=Math.hypot(dx,dy);
     if(!still&&d<80&&d>0){sx+=dx/d*(80-d)*.45;sy+=dy/d*(80-d)*.45}
     var lit=hover>=0&&base[0]&&i%base.length===hover,dim=hover>=0&&!lit;
+    if(i%(scene?5:3)>(scene?1:0))continue;
     ctx.globalAlpha=Math.max(0,Math.min(1,p[3]*f*(dim?.25:lit?1.7:1)));
-    ctx.fillStyle=lit?"#fff":to[4]||(scene===0&&i%9===0?ACC[i%5+1]:ACC[scene]);
-    var r=(lit?2.4:1.6)*f*(to[5]||1);ctx.fillRect(sx-r,sy-r,r*2,r*2)}
+    ctx.fillStyle=lit?"#fff":to[4]||ACC[scene];
+    var r=(lit?2.4:1.6)*f*(to[5]||1)*Math.min(1,k);ctx.fillRect(sx-r,sy-r,r*2,r*2)}
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
   tags.forEach(function(d,n){var g=TAGS[scene][n],top=scene?m.children[scene].getBoundingClientRect().top:0;
     if(!g||Math.abs(top)>H*.35){d.hidden=true;return}

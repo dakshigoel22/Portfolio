@@ -8,9 +8,9 @@ button[aria-pressed=true]{background:#111;color:#fff}select{margin-left:auto}ifr
 <body><nav id="n"></nav><iframe id="f" title="Selected mock-up"></iframe>
 <script src="theme.js"></script>
 <script>
-var PAGES=[["a2-deep-water.html","Home"],["about.html","About"],["resume.html","Resume"],["case-study.html","Case study"],["themes.html","Four themes"],["a-deep-water.html","Earlier: A"],["b-threshold.html","B"],["c-five-stages.html","C"]];
+var PAGES=[["a2-deep-water.html","Home"],["about.html","About"],["resume.html","Resume"],["case-study.html","Case study"],["themes.html","Themes"],["a-deep-water.html","Earlier: A"],["b-threshold.html","B"],["c-five-stages.html","C"]];
 var page=PAGES[0][0],sel=document.createElement("select");sel.setAttribute("aria-label","Colour theme");
-Object.keys(THEMES).forEach(function(k){sel.add(new Option(THEMES[k].name,k))});
+Object.keys(THEMES).forEach(function(k){sel.add(new Option(THEMES[k].name,k))});sel.value=THEME.key;
 function show(){var n=f.cloneNode();n.src=page+"#theme-"+sel.value;f.replaceWith(n);f=n;[].forEach.call(document.querySelectorAll("#n button"),function(b){b.setAttribute("aria-pressed",b.dataset.p===page)})}
 var f=document.getElementById("f");
 PAGES.forEach(function(p){var b=document.createElement("button");b.textContent=p[1];b.dataset.p=p[0];b.onclick=function(){page=p[0];show()};n.appendChild(b)});

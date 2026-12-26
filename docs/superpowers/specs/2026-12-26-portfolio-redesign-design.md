@@ -68,5 +68,6 @@ page compares the two and shows how the site changed, with recordings of both
 - `vercel.json` may be replaced.
 - The Real Brokerage: "increased retrieval accuracy by 11%" (not query latency).
 - About, Resume and the chatbot are their own sections.
-- Colour theme: not picked yet. Candidates in `prototypes/themes.html`: navy + cyan, graphite +
-  amber, violet + mint, black with one colour per chapter.
+- Theme: black base with one colour per chapter.
+- Pages carry more motion and detail: icons, company logos, animated cards, counters and diagrams.
+- A 3D dot portrait of Dakshi appears on the About page only, not on other pages or the chat button.

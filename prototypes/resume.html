@@ -3,9 +3,32 @@
 <title>Resume</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script src="theme.js"></script><link rel="stylesheet" href="site.css">
-<style>.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}.head h1{margin:0}
-.sheet{display:block;width:100%;max-width:860px;margin:28px auto 0;border-radius:4px;box-shadow:0 20px 60px #0008}</style></head>
-<body data-page="Resume"><nav class="top"></nav><main class="page">
-<div class="head"><h1>Resume</h1><a class="btn" target="_blank" rel="noreferrer" href="https://raw.githubusercontent.com/dakshigoel22/Portfolio/main/public/Resume_DakshiGoel.pdf">Download PDF</a></div>
-<img class="sheet" src="img/resume.png" alt="One-page resume of Dakshi Goel. Use Download PDF for the text version.">
-</main><script src="site.js"></script></body></html>
+<style>.job{display:flex;gap:18px;align-items:flex-start;margin-bottom:12px}.job details{flex:1;min-width:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}
+summary h3{margin:0}summary span{color:var(--mute);font-size:15px}summary::after{content:"+";font:700 26px Sora,sans-serif;color:var(--c);transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+details ul{margin:14px 0 0;padding-left:18px;color:#cfd2d8}details[open] ul{animation:drop .35s ease}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.sheet{display:block;width:100%;max-width:820px;margin:0 auto;border-radius:10px;box-shadow:0 30px 80px #000a}
+@media(max-width:620px){.job .logo{width:44px;height:36px;padding:4px}.job{gap:10px}}</style></head>
+<body data-page="Resume"><div class="bar-top"></div><nav class="top"></nav><main class="page">
+<div><div><h1>Resume</h1><p>The short version is on this page. Open a role to read it, or take the PDF with you.</p>
+<p><a class="btn" target="_blank" rel="noreferrer" href="https://raw.githubusercontent.com/dakshigoel22/Portfolio/main/public/Resume_DakshiGoel.pdf"><i data-i="Download"></i>Download PDF</a></p></div></div>
+<h2 style="--c:var(--act)"><span class="ic"><i data-i="Briefcase"></i></span>Experience</h2><div id="jobs"></div>
+<h2 style="--c:var(--see)"><span class="ic"><i data-i="GraduationCap"></i></span>Education</h2>
+<div class="grid"><div class="card reveal" style="--c:var(--see)"><h3><i data-i="GraduationCap"></i>University of Maryland</h3><p>M.S. in Data Science, 2025 to 2027. GPA 4.0 / 4.0</p></div><div class="card reveal" style="--c:var(--know)"><h3><i data-i="GraduationCap"></i>IIT Jammu</h3><p>B.Tech in Electrical Engineering and Computer Science, 2020 to 2024. GPA 3.48 / 4.0</p></div></div>
+<h2 style="--c:var(--know)"><span class="ic"><i data-i="BookOpen"></i></span>Publications</h2>
+<div class="grid"><div class="card reveal" style="--c:var(--see)"><h3><i data-i="Eye"></i>Underwater image enhancement</h3><p>IEEE Transactions on Artificial Intelligence. Indian patent 202411053490.</p></div><div class="card reveal" style="--c:var(--know)"><h3><i data-i="Database"></i>Alteration zone mapping</h3><p>MIGARS conference: CNNs on remote sensing data, 98.4% accuracy.</p></div></div>
+<h2 style="--c:var(--rules)"><span class="ic"><i data-i="Cpu"></i></span>Skills</h2>
+<div class="chips reveal"><span class="chip"><i data-i="Python"></i>Python</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip"><i data-i="Pytorch"></i>PyTorch</span><span class="chip"><i data-i="Tensorflow"></i>TensorFlow</span><span class="chip">Transformers</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangFuse</span><span class="chip">FAISS</span><span class="chip"><i data-i="Openai"></i>OpenAI</span><span class="chip"><i data-i="Fastapi"></i>FastAPI</span><span class="chip"><i data-i="Docker"></i>Docker</span><span class="chip"><i data-i="Amazonaws"></i>AWS</span><span class="chip"><i data-i="Mlflow"></i>MLflow</span><span class="chip"><i data-i="Postgresql"></i>PostgreSQL</span></div>
+<h2 style="--c:var(--check)"><span class="ic"><i data-i="FileText"></i></span>The one-page PDF</h2>
+<img class="sheet reveal" src="img/resume.png" alt="One-page resume of Dakshi Goel. Use Download PDF for the text version.">
+</main>
+<script>
+var J=[["umd","act","Teaching Assistant","University of Maryland · Feb 2026 to now",["Assisting and grading 30+ students in Introduction to Data Science."]],
+["real","act","AI Product Associate","The Real Brokerage · Dec 2024 to Aug 2025",["Optimized hybrid vector search and reranking, increasing retrieval accuracy by 11%.","Analyzed 10K+ conversations with LangFuse to diagnose intent routing failures.","Won the AI hackathon among 200+ employees with a data annotation tool."]],
+["mozrest","know","AI Developer","Mozrest · Dec 2023 to Dec 2024",["Built an agentic booking chatbot with GPT-3.5 Turbo and LangGraph, with Stripe payments on AWS.","Created a review response chatbot using few-shot prompting on AWS Lambda.","Built a sales forecasting model, RMSE 7.2 on 50+ daily bookings."]],
+["infineon","see","AI Innovation Intern","Infineon · Jul to Dec 2023",["Built a RAG pipeline over semiconductor datasheets with LLaMA-13B and FAISS, 0.65 BLEU.","Used T5 and recursive chunking for translation and summarization."]],
+["lti","rules","Machine Learning Intern","LTIMindtree · May to Jul 2023",["Used LLaMA-2 13B for Snowpark code generation, reducing hallucinations by 38%.","Built a Streamlit chatbot on FastAPI, increasing engagement by 20%."]]];
+jobs.innerHTML=J.map(function(j,i){return '<div class="job reveal" style="--c:var(--'+j[1]+')"><img class="logo" alt="" src="img/logos/'+j[0]+(j[0]==="infineon"?".svg":".png")+'"><details class="card"'+(i<2?" open":"")+'><summary><div><h3>'+j[2]+'</h3><span>'+j[3]+'</span></div></summary><ul><li>'+j[4].join("</li><li>")+'</li></ul></details></div>'}).join("");
+</script>
+<script src="icons.js"></script><script src="site.js"></script>
+</body></html>
