@@ -39,3 +39,8 @@ table or chart), Demo, Deck, Your role and team, Stack and links.
 
 ## Phase 0 output
 `prototypes/`: A Deep water, B Threshold, C Five stages. The owner picks one (or a mix).
+
+## Direction chosen (2026-12-26)
+The lines of A (Deep water, its animation) with the text clarity of C (large chapter names, the trust
+question, plain project cards, a chapter rail). Draft: `prototypes/a2-deep-water.html`. 3D ideas are
+still being brainstormed.

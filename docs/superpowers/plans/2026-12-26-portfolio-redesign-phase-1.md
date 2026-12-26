@@ -45,7 +45,7 @@ Phases 3, 4 and 5 are independent once phase 2 is done.
 
 ## Before Task 1
 
-- [ ] The owner has picked a direction: note the file here: `prototypes/________.html`
+- [ ] The owner has picked a direction: note the file here: `prototypes/a2-deep-water.html` (draft, awaiting approval)
 - [ ] The owner has agreed to replace `vercel.json` (CLAUDE.md lists it under "Do Not Change"; its
       CRA settings would break a Next.js build).
 
