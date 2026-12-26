@@ -1,0 +1,41 @@
+# Portfolio redesign: design summary
+
+Source of truth: the private "Portfolio redesign plan" doc (https://claude.ai/artifact/FygsN5D7Kw8Cr5SsHhhXDb).
+This repo is public, so work that is not yet cleared for publication is not described here.
+
+## Intent
+A fast, research-forward portfolio whose thread is "can people rely on what this AI system does?"
+Audience: recruiters and researchers.
+
+Home headline: "I teach AI when to act, and when not to."
+Line under it: "I build AI systems people can rely on, from how they see to what they do."
+
+## Chapters (this order everywhere)
+| id | Name | Trust question |
+|---|---|---|
+| see | See | Can it perceive when the input is bad? |
+| know | Know | Are its answers grounded in real evidence? |
+| act | Act | Does it use tools and plan correctly? |
+| check | Check | Can we test it, and catch what it misses? |
+| rules | Answer to rules | Does it hold up where mistakes are costly? |
+
+## Pages
+Home, Work, Research, Experience, About, Contact (with resume download), one case-study page per
+project, and a chat panel on every page. No separate Resume or Chat page.
+
+## Case study, in order
+Hook, Problem, What you built (diagram, 3 to 5 decisions), Results (2 or 3 headline numbers, then
+table or chart), Demo, Deck, Your role and team, Stack and links.
+
+## Approaches
+- **Next.js (App Router) + React Three Fiber (chosen in the plan doc):** a URL and share preview per
+  project, mostly pre-rendered, 3D loaded only where used.
+- **Keep Create React App and restyle:** less work, but no per-project pre-rendering.
+
+## Rules
+- Real numbers only. No made-up charts, point clouds or results.
+- 3D: loads after text, about 1 MB budget, mobile Lighthouse 90+, still image for reduced motion or no WebGL.
+- Nothing merges to the live site until the owner says so.
+
+## Phase 0 output
+`prototypes/`: A Deep water, B Threshold, C Five stages. The owner picks one (or a mix).
