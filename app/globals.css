@@ -118,3 +118,7 @@ summary{cursor:pointer;list-style:none;display:flex;justify-content:space-betwee
 summary h3{margin:0}summary span{color:var(--mute);font-size:15px}summary::after{content:"+";font:700 26px var(--font-head),sans-serif;color:var(--c);transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
 details ul{margin:14px 0;padding-left:18px;color:#cfd2d8}details[open] ul{animation:drop .35s ease}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 @media(max-width:620px){.job .logo{width:44px;height:36px;padding:4px}.job{gap:10px}}
+
+/* Before and after */
+.shot{display:block;width:100%;border-radius:14px;border:1px solid #ffffff1f;margin-bottom:14px}
+.compare{display:grid;gap:12px;margin-top:28px}
