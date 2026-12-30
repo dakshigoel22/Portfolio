@@ -1,0 +1,26 @@
+---
+title: Zero-Bluff RAG
+chapter: know
+hook: A 0.6B model that answers only when the evidence supports it
+problem: A retrieval system can get noisy or missing evidence and still answer with confidence. It may invent facts, quote text that is not in the passages, or fail to refuse when it should.
+results:
+  - value: "42.8 → 58.9"
+    label: balanced accuracy, no RL to best run
+  - value: "97.3%"
+    label: abstention on unanswerable HotpotQA questions
+stack: [Python, PyTorch, Qwen3, LoRA, TRL, GRPO, DAPO, HotpotQA, Colab]
+links:
+  repo: https://github.com/dakshigoel22/ZERO-BLUFF-RAG
+  deck: https://github.com/dakshigoel22/ZERO-BLUFF-RAG/blob/main/docs/Final_PRESENTATION_RL_RAG.pptx
+rolePending: true
+featured: true
+---
+An MSML635 group project. We fine-tuned Qwen3-0.6B with reinforcement learning so it quotes real evidence, and abstains when the passages do not support an answer.
+
+## Key decisions
+
+- **Penalise bluffing.** One reward gives a negative score for citing evidence on an unanswerable question.
+- **Hard gates.** A second reward gives zero if the format, the quote or the answer-or-abstain choice fails.
+- **A second optimiser.** DAPO was compared against GRPO on the same data.
+
+The results are on HotpotQA validation with dense top-5 retrieval and a single seed. The top runs are within noise of each other.
