@@ -71,3 +71,15 @@ h2.plain{margin-top:0}
 .wrapnav{flex-wrap:wrap;justify-content:center}
 @media(max-width:620px){.top{border-radius:22px}.top a span{display:inline}.top a{padding:6px 10px;font-size:13px}.top a svg{display:none}}
 .todo{border:2px dashed #ffffff44;border-radius:14px;padding:20px 22px;color:var(--mute);display:flex;gap:14px;align-items:center}.todo svg{font-size:30px;color:var(--c)}
+
+/* Case study pieces */
+.flow{display:flex;gap:8px;align-items:stretch;margin:16px 0}.flow .step{flex:1;display:flex;gap:8px;align-items:center;min-width:0}
+.flow .card{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;text-align:center}.flow .card b{font:700 17px var(--font-head),sans-serif}
+.flow i{position:relative;width:30px;height:3px;background:#ffffff2b;flex:none}.flow i::after{content:"";position:absolute;top:-4px;left:0;width:11px;height:11px;border-radius:50%;background:var(--know);box-shadow:0 0 12px var(--know);animation:go 1.6s linear infinite}
+@keyframes go{to{left:calc(100% - 11px)}}
+.gates{display:flex;flex-wrap:wrap;gap:12px}.gate{flex:1;min-width:180px;border:2px solid #ffffff26;border-radius:14px;padding:16px;text-align:center;transition:border-color .3s,background .3s}.gate svg{font-size:30px}.gate b{display:block;font:700 16px var(--font-head),sans-serif;margin-top:6px}
+.gate.ok{border-color:var(--know);background:#8be39b1f;color:var(--know)}.gate.no{border-color:var(--check);background:#ff9a7e1f;color:var(--check)}.verdict{font:700 22px var(--font-head),sans-serif;margin-top:14px}
+.bars{font-size:16px}.bars .row{display:grid;grid-template-columns:minmax(100px,170px) 1fr 56px;gap:12px;align-items:center;margin-bottom:8px}.bar{height:18px;background:#5b6068;border-radius:0 9px 9px 0;transition:width .8s cubic-bezier(.2,.8,.2,1)}.bar.win{background:var(--know)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:600 15px var(--font-body),sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--foam);background:none;color:var(--foam);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--foam);color:var(--ink)}
+@media(max-width:760px){.flow,.flow .step{flex-direction:column}.flow .card{width:100%}.flow i{width:3px;height:26px}.flow i::after{left:-4px;animation-name:down}}
+@keyframes down{from{top:0}to{top:calc(100% - 11px)}}

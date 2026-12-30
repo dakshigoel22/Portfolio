@@ -17,6 +17,10 @@ featured: true
 ---
 An MSML635 group project. We fine-tuned Qwen3-0.6B with reinforcement learning so it quotes real evidence, and abstains when the passages do not support an answer.
 
+<Pipeline />
+
+<RewardGates />
+
 ## Key decisions
 
 - **Penalise bluffing.** One reward gives a negative score for citing evidence on an unanswerable question.

@@ -23,10 +23,10 @@ const DIR = "content/projects";
 
 export function getProjects(dir: string = DIR): Project[] {
   const order = CHAPTERS.map((c) => c.id);
-  return readdirSync(path.resolve(dir))
+  return readdirSync(path.resolve(/* turbopackIgnore: true */ dir))
     .filter((f) => f.endsWith(".mdx"))
     .map((file) => {
-      const { data, content } = matter(readFileSync(path.resolve(dir, file), "utf8"));
+      const { data, content } = matter(readFileSync(path.resolve(/* turbopackIgnore: true */ dir, file), "utf8"));
       const parsed = schema.safeParse(data);
       if (!parsed.success) throw new Error(`${file}: ${z.prettifyError(parsed.error)}`);
       return { ...parsed.data, slug: file.slice(0, -4), body: content.trim() };
