@@ -2,6 +2,7 @@
 // One shape per chapter; returns a function that stops the animation and removes what it added.
 export function startStory(c, sections, rail, colors, counts) {
 const COL = colors;
+var NOTE=["","A shape comes into focus out of murky water.","The answer is tied to a line in the source. No line, no answer.","A request is planned, sent to a tool, then answered.","A lens sweeps the code and catches the bugs.","Every answer is weighed against the rules."];
 var hover=-1;
 sections.forEach(function (el) {
   el.querySelectorAll("article").forEach(function (x, j) {
