@@ -89,7 +89,7 @@ ABOUT:
 
 EXPERIENCE:
 - Teaching Assistant @ UMD (Feb 2026–Present): Intro to Data Science course, supporting 30+ students
-- AI Product Associate @ The Real Brokerage (Dec 2024–Aug 2025): Optimized hybrid vector search reducing query latency 11%, analyzed 10K+ conversations with LangFuse, won internal AI Hackathon among 200+ employees
+- AI Product Associate @ The Real Brokerage (Dec 2024–Aug 2025): Optimized hybrid vector search increasing retrieval accuracy by 11%, analyzed 10K+ conversations with LangFuse, won internal AI Hackathon among 200+ employees
 - AI Developer @ Mozrest (Dec 2023–Dec 2024): Architected LangGraph agentic chatbot for restaurant booking with Stripe + AWS, ARIMA/LSTM sales forecasting (RMSE 7.2), GPT-3.5 review response bot
 - AI Innovation Intern @ Infineon Technologies (Jul–Dec 2023): RAG pipeline on semiconductor datasheets with LLaMA-13B + FAISS (0.65 BLEU score), T5 transformer for summarization
 - ML Intern @ LTIMindtree (May–Jul 2023): LLaMA-2 code generation with 38% hallucination reduction, Streamlit chatbot + FastAPI integration (+20% user engagement)

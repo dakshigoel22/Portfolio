@@ -19,3 +19,8 @@ __pycache__/
 .DS_Store
 .vercel
 build/
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
