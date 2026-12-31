@@ -10,7 +10,8 @@ The repository is public: commit nothing about work that awaits publication clea
 app/              # Routes: /, /work, /work/[slug], /research, /experience, /about, /resume, /contact, /before-and-after
 components/       # Header, Footer, Story (home animation), Portrait (About), CaseStudy, ...
 content/          # projects/*.mdx (validated at build), experience.ts, evolution.ts
-lib/              # chapters.ts, projects.ts
+lib/              # chapters.ts, projects.ts, cards.ts
+components/critters/  # One creature and cover scene per project slug; add both with a new project
 public/v1/        # Static copy of the previous site (see docs/evolution/README.md)
 api/chat.js       # Old chatbot endpoint, rebuilt in phase 4
 docs/             # Chatbot sources, design spec and plans
