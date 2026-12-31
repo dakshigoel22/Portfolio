@@ -14,7 +14,7 @@ export function Habitat({ slugs, className = "" }: { slugs: string[]; className?
         const art = <svg className="critter" viewBox="0 0 64 48"><g className="bob">{c.art}</g></svg>;
         return (
           <span key={slug} className={i % 2 ? "walker back" : "walker"} style={style}>
-            {slug === "security-agents" ? art : <Link href={`/work/${slug}`} tabIndex={-1} title={c.name}>{art}</Link>}
+            <Link href={`/work/${slug}`} tabIndex={-1} title={c.name}>{art}</Link>
           </span>
         );
       })}

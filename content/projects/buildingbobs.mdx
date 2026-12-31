@@ -1,0 +1,23 @@
+---
+title: "BuildingBobs"
+chapter: see
+order: 6
+hook: "Reading what gets done on a building site from body-cam video"
+highlight: "Video pipeline and vision-model analysis"
+problem: "Footage from a camera worn by a construction worker shakes, blurs and changes scene constantly, so ordinary computer vision built for fixed cameras cannot say what work is being done."
+results: []
+stack: ["Python", "OpenCV", "FFmpeg", "PySceneDetect", "Gemini", "Ollama"]
+links:
+  repo: https://github.com/dakshigoel22/buildingbobs
+rolePending: true
+featured: false
+---
+A hackathon project (UMD x Ironsite). It cleans up first-person footage and asks a vision model to describe each key frame.
+
+<Flow steps="Body-cam video|Stabilise|Score and pick key frames|Vision model|Structured scene record" />
+
+## Key decisions
+
+- **Clean before reading.** The video is stabilised and blurry frames are scored, deblurred or dropped.
+- **Sample with care.** Frames are taken at a steady rate and at scene changes, then de-duplicated.
+- **A hosted or a local model.** The analyser can use Gemini or a local model through Ollama.

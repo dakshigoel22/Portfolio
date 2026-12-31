@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  // The chat route reads the project files when it starts.
+  outputFileTracingIncludes: { "/api/chat": ["./content/projects/**"] },
   async redirects() {
     return [
       { source: "/project", destination: "/work", permanent: true },

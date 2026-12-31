@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FiFileText, FiPlay, FiTarget, FiTool, FiTrendingUp, FiUser, FiGithub, FiBookOpen, FiLayers } from "react-icons/fi";
 import { Cover } from "@/components/critters/Cover";
 import { CREATURES } from "@/components/critters/creatures";
@@ -32,10 +33,10 @@ export function CaseStudy({ project: p, children, chart, example }: Props) {
       <Habitat slugs={[p.slug]} />
       <Heading color="check" icon={<FiTarget />}>Problem</Heading>
       <p>{p.problem}</p>
-      {p.body && (<><Heading color="see" icon={<FiLayers />}>What I built</Heading>{children}</>)}
-      {p.results.length > 0 && (
+      {p.body && (<><Heading color="see" icon={<FiLayers />}>{p.rolePending && !p.role ? "What was built" : "What I built"}</Heading>{children}</>)}
+      <Heading color="know" icon={<FiTrendingUp />}>Results</Heading>
+      {p.results.length > 0 ? (
         <>
-          <Heading color="know" icon={<FiTrendingUp />}>Results</Heading>
           <div className="stats reveal">
             {p.results.map((r) => (
               <div className="card" key={r.label}><b>{r.value}</b><span>{r.label}</span></div>
@@ -43,10 +44,13 @@ export function CaseStudy({ project: p, children, chart, example }: Props) {
           </div>
           {chart}
         </>
+      ) : (
+        <p className="mute">No measured results published yet.</p>
       )}
       {example}
       {demo && (<><Heading color="see" icon={<FiPlay />}>Demo</Heading><p><a className="btn" href={demo} target="_blank" rel="noreferrer">Open the demo</a></p></>)}
       {deck && (<><Heading color="rules" icon={<FiFileText />}>Deck</Heading><p><a className="btn" href={deck} target="_blank" rel="noreferrer">Open the presentation</a></p></>)}
+      {!deck && !demo && (<><Heading color="rules" icon={<FiFileText />}>Slides</Heading><p><Link className="btn" href={`/work/${p.slug}/slides`}>View the slides</Link></p></>)}
       {(p.role || p.rolePending) && (
         <>
           <Heading color="act" icon={<FiUser />}>My role and team</Heading>

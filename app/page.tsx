@@ -1,8 +1,9 @@
+import { Chat } from "@/components/Chat";
 import { Habitat } from "@/components/critters/Habitat";
 import { storyCards } from "@/lib/cards";
 import { getProjects } from "@/lib/projects";
 import Link from "next/link";
-import { FiFileText, FiMessageCircle, FiUser, FiLayers } from "react-icons/fi";
+import { FiFileText, FiUser, FiLayers } from "react-icons/fi";
 import { Story } from "@/components/Story";
 import { HEADLINE, SUB } from "@/lib/chapters";
 
@@ -37,10 +38,7 @@ export default function Home() {
       ask={
         <>
           <h2>Ask about my work</h2>
-          <div className="chat">
-            <div className="who"><span className="bot"><FiMessageCircle aria-hidden /></span>Dakshi AI</div>
-            <p>A chatbot that answers from my projects and links to them. It is coming soon.</p>
-          </div>
+          <Chat id="ask-home" />
         </>
       }
     />

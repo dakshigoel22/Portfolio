@@ -191,7 +191,41 @@ export const CREATURES: Record<string, Creature> = {
       <path className="wag" d="M50 46l10-22" stroke="#ff4d4d" strokeWidth="3" strokeLinecap="round" fill="none" />
     </>),
   },
-  "security-agents": {
+  "buildingbobs": {
+    name: "Beaver", chapter: "see", alt: "A beaver in a hard hat on a building site",
+    why: "A builder that keeps an eye on the work.",
+    art: (<>
+      <ellipse className="wag" cx="9" cy="38" rx="9" ry="5" fill={soft} />
+      <path d="M14 42q-2-22 18-22t20 22z" fill="var(--c)" />
+      <circle cx="45" cy="24" r="12" fill="var(--c)" />
+      <path d="M32 17q2-12 15-12t13 12z" fill="#ffc857" /><path d="M29 17h34" stroke="#ffc857" strokeWidth="3" />
+      {eye(48, 23)}<path d="M52 33h7v7h-7zm3.500 0v7" fill="#fff" stroke="#000" strokeWidth=".8" />
+      <path className="leg" d="M24 42v4" {...line} strokeWidth="5" /><path className="leg late" d="M40 42v4" {...line} strokeWidth="5" />
+    </>),
+  },
+  "progresspulse": {
+    name: "Frog", chapter: "act", alt: "A frog hopping up one step at a time",
+    why: "One hop a day.",
+    art: (<>
+      <path className="leg" d="M18 34L6 45h12" {...line} strokeWidth="4" /><path className="leg late" d="M44 38l6 7h8" {...line} strokeWidth="4" />
+      <ellipse cx="32" cy="32" rx="20" ry="12" fill="var(--c)" />
+      <circle cx="36" cy="18" r="7" fill="var(--c)" /><circle cx="49" cy="20" r="7" fill="var(--c)" />
+      {eye(36, 17, 4)}{eye(49, 19, 4)}
+      <path d="M34 34q10 6 18-2" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+    </>),
+  },
+  "rl-tutorials": {
+    name: "Mouse", chapter: "act", alt: "A mouse finding its way to a reward",
+    why: "Tries, gets a reward or not, and tries better.",
+    art: (<>
+      <path className="wag" d="M14 36Q0 36 4 24t8-6" {...line} strokeWidth="2" />
+      <path d="M10 42q0-22 24-22 16 0 28 18-4 4-12 4z" fill="var(--c)" />
+      <circle cx="36" cy="19" r="9" fill="var(--c)" /><circle cx="36" cy="19" r="5" fill={soft} />
+      {eye(48, 31)}<circle cx="61" cy="38" r="2.500" fill="#ff9a7e" />
+      <path className="leg" d="M22 42v4" {...line} /><path className="leg late" d="M42 42v4" {...line} />
+    </>),
+  },
+  "security-agents-benchmark": {
     name: "Beetle", chapter: "check", alt: "A beetle that the scanners are meant to catch",
     why: "The bug every scanner is trying to find.",
     art: (<>

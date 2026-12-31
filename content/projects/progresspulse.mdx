@@ -1,0 +1,23 @@
+---
+title: "ProgressPulse"
+chapter: act
+order: 5
+hook: "A daily coach that answers morning and evening check-ins"
+highlight: "Check-ins, goals and a weekly report"
+problem: "Goal trackers count ticks. They do not notice a rough morning or say honestly that only half got done."
+results: []
+stack: ["TypeScript", "Next.js", "React", "SQLite", "Anthropic SDK", "Recharts"]
+links:
+  repo: https://github.com/dakshigoel22/ProgressPulse
+role: "Solo: the commits in the repository are mine."
+featured: false
+---
+A personal coaching app: a check-in in the morning, another in the evening, and a report for the week.
+
+<Flow steps="Check-in|Stored history|Coach prompt|Honest reply|Weekly report" />
+
+## Key decisions
+
+- **Use recent days.** The morning reply sees the last few mood scores, not only today's.
+- **No false praise.** The evening prompt asks for an honest read of what was and was not finished.
+- **Keep it local.** Entries are stored in a SQLite database.

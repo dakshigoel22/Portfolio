@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FiBookOpen, FiBriefcase, FiCpu, FiDatabase, FiDownload, FiEye, FiFileText } from "react-icons/fi";
+import { FiBookOpen, FiBriefcase, FiCpu, FiDatabase, FiEye } from "react-icons/fi";
 import { FaGraduationCap } from "react-icons/fa";
+import { PrintButton } from "@/components/PrintButton";
 import { EXPERIENCE, period } from "@/content/experience";
 
 export const metadata: Metadata = { title: "Resume" };
-
-// Set to the file's path under public/ once the updated PDF arrives, e.g. "/Resume_DakshiGoel.pdf".
-const RESUME_PDF: string | null = null;
 
 const SKILLS = ["Python", "C++", "SQL", "PyTorch", "TensorFlow", "Transformers", "LangChain", "LangGraph", "LangFuse", "FAISS", "OpenAI", "FastAPI", "Docker", "AWS", "MLflow", "PostgreSQL"];
 const c = (name: string) => ({ "--c": `var(--${name})` }) as React.CSSProperties;
@@ -29,7 +27,7 @@ export default function Resume() {
           </details>
         </div>
       ))}
-      <p><Link href="/experience">Full experience with tools</Link></p>
+      <p className="no-print"><Link href="/experience">Full experience with tools</Link></p>
 
       <h2 style={c("see")}><span className="ic" aria-hidden><FaGraduationCap /></span>Education</h2>
       <div className="grid">
@@ -46,12 +44,7 @@ export default function Resume() {
       <h2 style={c("rules")}><span className="ic" aria-hidden><FiCpu /></span>Skills</h2>
       <div className="chips reveal">{SKILLS.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
 
-      <h2 style={c("check")}><span className="ic" aria-hidden><FiFileText /></span>The one-page PDF</h2>
-      {RESUME_PDF ? (
-        <p><a className="btn" href={RESUME_PDF} download><FiDownload aria-hidden />Download PDF</a></p>
-      ) : (
-        <div className="todo"><FiDownload aria-hidden />An updated PDF is coming soon.</div>
-      )}
+      <p className="no-print"><PrintButton /></p>
     </main>
   );
 }

@@ -96,6 +96,27 @@ const SCENES: Record<string, React.ReactNode> = {
     ))}
     <path className="scan" d="M186 60h198" stroke="#fff" strokeWidth="2" />
   </>),
+  "buildingbobs": (<>
+    <path d="M190 172V60h80v112m-80-37h80m-80-38h80m-40-37v112M296 172V36h70m-70 0 26-18v18m30 0v40h-12v14h24V76H352" {...faint} />
+    {[[196, 66], [236, 104]].map(([x, y], i) => (
+      <rect key={x} className="twinkle" style={{ animationDelay: `${-i * 0.7}s` }} x={x} y={y} width="28" height="24" fill="none" stroke="#fff" strokeWidth="2" />
+    ))}
+  </>),
+  "progresspulse": (<>
+    {range(6).map((i) => (
+      <rect key={i} x={186 + i * 32} y={150 - i * 22} width="24" height={22 + i * 22} rx="5" fill="var(--c)" fillOpacity={0.15 + i * 0.1} />
+    ))}
+    <path className="march" d="M198 130l32-20 32-8 32-30 32-10 32-28" stroke="#fff" strokeWidth="2.500" strokeDasharray="6 8" fill="none" />
+  </>),
+  "rl-tutorials": (<>
+    <path d="M190 30h180v140H190zm0 46h90m46 0h44m-134 48h44v46m44-140v94h46" {...faint} />
+    <circle className="twinkle" cx="348" cy="52" r="11" fill="#ffc857" />
+    <path className="march" d="M208 152v-52h60v-48h34v96h44" stroke="#fff" strokeDasharray="5 7" strokeWidth="2" fill="none" />
+  </>),
+  "security-agents-benchmark": (<>
+    {bars(196, 44, [120, 96, 140, 80, 132, 104], 3)}
+    <circle cx="322" cy="100" r="40" fill="none" stroke="#fff" strokeWidth="4" /><path d="M350 130l28 32" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+  </>),
   "fincomplaint-ai": (<>
     {range(3).map((i) => (
       <g key={i}>
