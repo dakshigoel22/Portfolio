@@ -15,7 +15,7 @@ export default function About() {
       <div className="hero">
         <div>
           <h1>I care whether a model knows its limits.</h1>
-          <p className="big">I’ve worked on AI at every stage of the pipeline: models that restore murky underwater images, retrieval that keeps answers grounded, agents that call tools and book tables, benchmarks that test security tools, and a complaint system built around financial regulators’ rules.</p>
+          <p className="big">I’ve worked on AI at every stage of the pipeline: models that restore murky underwater images, retrieval that keeps answers grounded, agents that call tools and book tables, and a complaint system built around financial regulators’ rules.</p>
           <p className="big">The common thread is reliability. I care less about what a model can do on a good day than about whether it knows its limits on a bad one.</p>
           <div className="todo" style={c("rules")}><FiHeart aria-hidden />Why this matters to me: coming soon.</div>
         </div>

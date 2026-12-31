@@ -52,7 +52,9 @@ export function Story({ hero, ask, cards }: Props) {
                     <Link href={`/work/${p.slug}`} className="open">Case study <FiArrowUpRight aria-hidden /></Link>
                   </article>
                 ))}
-                <p><Link href={`/work#${s.id}`} className="chip">All {cards[s.id].total} in {chapter.name} <FiArrowUpRight aria-hidden /></Link></p>
+                {cards[s.id].total > cards[s.id].cards.length && (
+                  <p><Link href={`/work#${s.id}`} className="chip">All {cards[s.id].total} in {chapter.name} <FiArrowUpRight aria-hidden /></Link></p>
+                )}
                 <Habitat slugs={cards[s.id].cards.map((p) => p.slug)} />
               </div>
             </section>

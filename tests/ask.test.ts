@@ -64,3 +64,7 @@ test("a follow-up stays on the project just asked about", () => {
 test("asking who Dakshi is gets an introduction", () => {
   expect(ask("Who is Dakshi?").reply).toContain("MS Data Science");
 });
+
+test("current work includes the research, not only the teaching role", () => {
+  expect(ask("What is Dakshi working on now?").reply).toContain("VGGT");
+});

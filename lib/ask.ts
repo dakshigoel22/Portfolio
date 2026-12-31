@@ -1,5 +1,6 @@
 // Retrieval for the chat panel. Everything it can say comes from the site's own content.
 import { EXPERIENCE, period } from "@/content/experience";
+import { NOW } from "@/content/now";
 import { getProjects } from "./projects";
 
 export type Passage = { title: string; href: string; text: string };
@@ -13,6 +14,7 @@ const words = (s: string) =>
 
 // The same facts the Resume, About and Contact pages state.
 const FACTS = {
+  now: { title: "Working on now", href: "/#ask", text: NOW },
   about: { title: "About", href: "/about", text: "Dakshi Goel is an MS Data Science student at the University of Maryland with an AI and GenAI engineering background, working on AI that people can rely on." },
   education: { title: "Education", href: "/resume", text: "M.S. in Data Science at the University of Maryland, College Park, 2025 to 2027, GPA 4.0 / 4.0. B.Tech in Electrical Engineering and Computer Science from IIT Jammu, 2020 to 2024, GPA 3.48 / 4.0." },
   skills: { title: "Skills", href: "/resume", text: "Python, C++, SQL, PyTorch, TensorFlow, Transformers, LangChain, LangGraph, LangFuse, FAISS, OpenAI, FastAPI, Docker, AWS, MLflow, PostgreSQL." },
@@ -23,6 +25,7 @@ const FACTS = {
 
 // Questions that have one right page, whatever words they share with a project.
 const TOPICS: [RegExp, Passage][] = [
+  [/\b(working on|doing) (now|currently|these days)\b|\bcurrent(ly)? (work\w*|project|research)\b/i, FACTS.now],
   [/\bwho (is|are)\b.*\b(dakshi|you)\b|introduce|about (dakshi|you)\b\s*\??$/i, FACTS.about],
   [/\b(stud(y|ies|ied|ying)|university|college|degree|gpa|cgpa|education|graduat\w+)\b/i, FACTS.education],
   [/\bskills?\b|programming languages|tech stack of dakshi/i, FACTS.skills],

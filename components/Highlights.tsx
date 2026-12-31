@@ -1,5 +1,6 @@
 import { FaMedal, FaTrophy } from "react-icons/fa";
 import { FiTool } from "react-icons/fi";
+import { NOW } from "@/content/now";
 
 const AWARDS = [
   "Gold medal, highest CGPA in Electrical Engineering",
@@ -14,7 +15,7 @@ export function Highlights() {
     <div className="highlights">
       <div className="card" style={c("act")}>
         <h3><FiTool aria-hidden />What I’m working on now</h3>
-        <p>Adapting VGGT to underwater scenes at UMD’s Perception and Robotics Group, and assisting Introduction to Data Science.</p>
+        <p>{NOW}</p>
       </div>
       <div className="card" style={c("check")}>
         <h3><FaTrophy aria-hidden />Awards</h3>
