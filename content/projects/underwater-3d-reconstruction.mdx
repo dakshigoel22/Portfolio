@@ -1,0 +1,27 @@
+---
+title: "Underwater 3D reconstruction"
+chapter: see
+order: 1
+hook: "Teaching a 3D transformer to see through murky water"
+highlight: "Trained across 4 GPUs"
+problem: "Water absorbs and scatters light and shifts colour. A 3D reconstruction model trained on clear photos meets none of that in training, so its depth and geometry suffer underwater."
+results:
+  - value: "4"
+    label: "GPUs, trained with Distributed Data Parallel"
+stack: ["Python", "PyTorch", "VGGT", "Distributed Data Parallel", "Depth Pro"]
+links:
+  repo: https://github.com/dakshigoel22/VGGT-Underwater-3D-reconstruction
+role: "I parallelised training of the reconstruction transformers across 4 GPUs, and modified the architectures to produce metric depth maps from underwater images."
+featured: true
+---
+Ongoing research with the Perception and Robotics Group at UMD. It adapts VGGT, the Visual Geometry Grounded Transformer by Wang et al., to underwater scenes.
+
+<Flow steps="Clean images|Add backscatter and transmission|VGGT|Depth maps and 3D points" />
+
+## Key decisions
+
+- **Model the water.** Underwater images are synthesised from clear ones by adding backscatter and attenuating the light, following how underwater images form.
+- **Build on a strong model.** Start from pretrained VGGT instead of training geometry from nothing.
+- **Ask for real distances.** The architecture was modified to produce metric depth maps with the Depth Pro model.
+
+The work is in progress, so there are no final accuracy figures here yet.

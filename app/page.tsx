@@ -1,3 +1,6 @@
+import { Habitat } from "@/components/critters/Habitat";
+import { storyCards } from "@/lib/cards";
+import { getProjects } from "@/lib/projects";
 import Link from "next/link";
 import { FiFileText, FiMessageCircle, FiUser, FiLayers } from "react-icons/fi";
 import { Story } from "@/components/Story";
@@ -13,8 +16,10 @@ const TOOLS = ["Python", "PyTorch", "FastAPI", "Docker", "AWS", "PostgreSQL", "O
 export default function Home() {
   return (
     <Story
+      cards={storyCards(getProjects())}
       hero={
         <>
+          <Habitat slugs={["underwater-image-enhancement", "zero-bluff-rag", "bagwati-travel-planner", "llm-fingerprinting", "fincomplaint-ai"]} />
           <p><span className="say">Hi, I’m Dakshi.</span></p>
           <h1>{HEADLINE}</h1>
           <p className="lead">{SUB}</p>

@@ -1,0 +1,24 @@
+---
+title: "Mock interview agent"
+chapter: act
+order: 3
+hook: "A voice interviewer that runs a staged interview"
+highlight: "Real-time voice with a written report"
+problem: "Practising interviews needs someone who listens, follows up and writes down how it went."
+results:
+  - value: "3"
+    label: "interview stages handled by separate agents"
+stack: ["Python", "LiveKit", "Groq", "Llama 3.3", "Whisper", "ElevenLabs", "Silero VAD"]
+links:
+  repo: https://github.com/dakshigoel22/mock_interview_agent
+featured: false
+---
+You talk, and it interviews you: your name and background, then your experience, then technical questions, ending with a report.
+
+<Flow steps="Your voice|Speech to text|Interview graph|Spoken question|Report" />
+
+## Key decisions
+
+- **One agent per stage.** Each stage hands off to the next, so the interview keeps its order.
+- **Separate talk from logic.** LiveKit carries the audio, and a graph controls what is asked.
+- **Configure the interviewer.** Persona, models and question counts live in one file.

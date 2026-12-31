@@ -1,0 +1,26 @@
+---
+title: "BagWati travel planner"
+chapter: act
+order: 1
+hook: "Agents that plan a trip and critique their own research"
+highlight: "MCP tools with an LLM-judge evaluation"
+problem: "One prompt to one model gives a plausible itinerary with made-up details, no budget check and no word about visas."
+results:
+  - value: "4"
+    label: "steps in the agent graph"
+  - value: "3"
+    label: "tools served over MCP"
+stack: ["Python", "LangGraph", "Groq", "MCP", "FastAPI", "SQLite"]
+links:
+  repo: https://github.com/dakshigoel22/BagWati_Multi_agent_TravelPlanner
+featured: true
+---
+A planner, a destination researcher, a logistics agent and a final writer, connected as a LangGraph graph behind an API. It also accepts an image as the starting point.
+
+<Flow steps="Planner|Destination research with reflexion|Budget and visa|Final itinerary" />
+
+## Key decisions
+
+- **Let research check itself.** The destination agent reviews its own draft before handing it on.
+- **Put tools behind MCP.** Web search, budget calculation and entry requirements are three separate tools.
+- **Grade the output.** An offline evaluation scores plans with a second model acting as judge.

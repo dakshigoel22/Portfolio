@@ -4,20 +4,24 @@ import { useEffect, useRef } from "react";
 import { FiArrowUpRight, FiBookOpen, FiEye, FiSearch, FiTool } from "react-icons/fi";
 import { FaBalanceScale } from "react-icons/fa";
 import { STORY } from "@/content/story";
-import { CHAPTERS } from "@/lib/chapters";
+import type { Card } from "@/lib/cards";
+import { CHAPTERS, type ChapterId } from "@/lib/chapters";
+import { Habitat } from "./critters/Habitat";
 import { startStory } from "./story-engine";
 
 const ICONS = { see: FiEye, know: FiBookOpen, act: FiTool, check: FiSearch, rules: FaBalanceScale };
 const COLORS = { see: "#5fd4e8", know: "#8be39b", act: "#ffc857", check: "#ff9a7e", rules: "#cbaaff" };
 
-export function Story({ hero, ask }: { hero: React.ReactNode; ask: React.ReactNode }) {
+type Props = { hero: React.ReactNode; ask: React.ReactNode; cards: Record<ChapterId, Card[]> };
+
+export function Story({ hero, ask, cards }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLElement>(null);
   useEffect(
     () => startStory(canvas.current!, [...root.current!.querySelectorAll<HTMLElement>("section[data-s]")],
-      [...rail.current!.children], COLORS, STORY.map((s) => s.cards.length)),
-    [],
+      [...rail.current!.children], COLORS, STORY.map((s) => cards[s.id].length)),
+    [cards],
   );
   return (
     <>
@@ -40,7 +44,7 @@ export function Story({ hero, ask }: { hero: React.ReactNode; ask: React.ReactNo
                 <h2>{chapter.name}</h2>
                 <p className="ask">{chapter.question}</p>
                 <blockquote className="creed">{s.creed[0]}<cite>{s.creed[1]}</cite></blockquote>
-                {s.cards.map((p) => (
+                {cards[s.id].map((p) => (
                   <article key={p.title} className="card reveal" tabIndex={p.slug ? undefined : 0}>
                     <h3>{p.title}</h3>
                     <p>{p.hook}</p>
@@ -48,6 +52,7 @@ export function Story({ hero, ask }: { hero: React.ReactNode; ask: React.ReactNo
                     {p.slug && <Link href={`/work/${p.slug}`} className="open">Case study <FiArrowUpRight aria-hidden /></Link>}
                   </article>
                 ))}
+                <Habitat slugs={cards[s.id].map((p) => p.slug ?? "security-agents")} />
               </div>
             </section>
           );

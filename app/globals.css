@@ -30,6 +30,7 @@ svg:not(.cover){width:1em;height:1em;flex:none}
 .card h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:10px}.card h3 svg{color:var(--c);font-size:22px}
 .card p:last-child{margin:0}.card p{color:#cfd2d8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff2b;background:#121317;border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
 .chip svg{color:var(--c)}
@@ -123,3 +124,38 @@ details ul{margin:14px 0;padding-left:18px;color:#cfd2d8}details[open] ul{animat
 .shot{display:block;width:100%;border-radius:14px;border:1px solid #ffffff1f;margin-bottom:14px}
 .compare{display:grid;gap:12px;margin-top:28px}
 a.card,a.chip{text-decoration:none}a.card{display:block}
+
+/* Project cover art and creatures */
+.cover{display:block;width:100%;height:auto;border-radius:10px;background:radial-gradient(90% 100% at 20% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),#08090b}
+.card .cover{margin-bottom:14px}a.card strong{display:block;margin-top:8px;font-weight:600;color:var(--c)}
+.art{margin:24px 0 0;max-width:640px}.art figcaption{margin-top:8px;color:var(--mute);font-size:16px}.art figcaption b{color:var(--c)}
+section{scroll-margin-top:80px}
+.habitat{position:relative;height:58px;overflow:hidden;container-type:inline-size;margin:14px 0 6px;border-bottom:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.habitat.parade{margin:70px 0 -90px;border:0}
+.walker{position:absolute;left:0;bottom:0;width:64px;height:48px;animation:wander var(--t) linear var(--d) infinite alternate}
+.walker a{display:block}
+.critter{display:block;width:64px!important;height:48px!important;overflow:visible;animation:turn calc(var(--t)*2) steps(1) var(--d) infinite}
+.walker.back{animation-direction:alternate-reverse}.walker.back .critter{animation-name:turn-back}
+.walker:hover,.walker:hover *{animation-play-state:paused!important}
+@keyframes wander{from{transform:translateX(0)}to{transform:translateX(calc(100cqw - 64px))}}
+@keyframes turn{0%{transform:none}50%{transform:scaleX(-1)}}
+@keyframes turn-back{0%{transform:scaleX(-1)}50%{transform:none}}
+.bob,.leg,.wag,.flap,.blink,.twinkle,.beat,.sway{transform-box:fill-box}
+.bob{animation:bob 1.8s ease-in-out infinite alternate}.leg{transform-origin:50% 0;animation:step .5s ease-in-out infinite alternate}
+.wag{transform-origin:100% 50%;animation:step .7s ease-in-out infinite alternate}.flap{transform-origin:50% 100%;animation:flap .45s ease-in-out infinite alternate}
+.blink{transform-origin:50% 50%;animation:blink 4.5s infinite}.twinkle{animation:twinkle 1.4s ease-in-out infinite alternate}
+.beat{transform-origin:50% 50%;animation:beat .8s ease-in-out infinite alternate}.sway{transform-origin:50% 0;animation:sway 2.4s ease-in-out infinite alternate}
+.march{animation:march 1.2s linear infinite}.scan{animation:scan 3.2s ease-in-out infinite alternate}
+.late{animation-delay:-.5s}
+@keyframes bob{to{transform:translateY(-2px)}}
+@keyframes step{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes flap{to{transform:scaleY(.65)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes twinkle{from{opacity:.3}}
+@keyframes beat{to{transform:scaleY(.45)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes march{to{stroke-dashoffset:-16}}
+@keyframes scan{to{transform:translateY(110px)}}
+@media(prefers-reduced-motion:reduce){.walker{animation:none;left:var(--rest)}.critter,.bob,.leg,.wag,.flap,.blink,.twinkle,.beat,.sway,.march,.scan{animation:none!important}}
+.page li{max-width:68ch}
+.page p.chip{white-space:normal}

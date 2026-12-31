@@ -1,0 +1,27 @@
+---
+title: "Voice search for homes"
+chapter: act
+order: 4
+hook: "Say what home you want and watch the matches appear"
+highlight: "100 listings across 10 US cities"
+problem: "Property search means filling in filter after filter, while people describe a home in a sentence."
+results:
+  - value: "100"
+    label: "listings in the database"
+  - value: "10"
+    label: "US cities"
+stack: ["React", "Node.js", "Express", "Vapi", "Hybrid search"]
+links:
+  repo: https://github.com/dakshigoel22/real_hackathon25
+  demo: https://real-hackathon25-1.onrender.com/
+featured: false
+---
+A hackathon marketplace where you talk to an assistant and listings update as it replies.
+
+<Flow steps="You speak|Voice assistant (Vapi)|Search call|Scored matches" />
+
+## Key decisions
+
+- **Three kinds of matching.** Keyword, semantic and fuzzy matching are combined.
+- **Show the score.** Each listing carries a match percentage, so you can see why it is ranked there.
+- **Understand related features.** Asking for a pool also counts a swimming pool or a spa.

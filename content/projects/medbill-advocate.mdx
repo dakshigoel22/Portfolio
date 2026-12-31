@@ -1,0 +1,23 @@
+---
+title: "MedBill Advocate"
+chapter: rules
+order: 2
+hook: "Finds billing errors and writes the dispute script"
+highlight: "Plain-English action plan and phone script"
+problem: "Medical bills can hold duplicate charges, upcoding and unbundled items that patients cannot spot, and disputing them is daunting."
+results: []
+stack: ["Python", "FastAPI", "React", "MongoDB", "Llama 3.3", "OCR", "Docker"]
+links:
+  repo: https://github.com/nk1947-sudo/bill_lens
+rolePending: true
+featured: false
+---
+Upload a bill and get the suspicious charges, a risk score from 0 to 100, a five-step action plan and a script for the phone call.
+
+<Flow steps="Bill (PDF or photo)|Read the text|Billing analyst|Patient advocate|Plan and script" />
+
+## Key decisions
+
+- **Two roles.** One model pass looks for problems, and another explains what to do about them.
+- **Rules alongside the model.** A deterministic engine flags duplicate charges and estimate mismatches.
+- **Plain language.** The result is written for a patient, not a billing coder.

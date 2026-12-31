@@ -1,0 +1,29 @@
+---
+title: "Audio quality assessment"
+chapter: see
+order: 4
+hook: "Scoring how good a recording sounds, the way a listener would"
+highlight: "PLCC 0.828, above the baseline"
+problem: "People can tell at once that a recording sounds bad. A model has to learn that judgement from user-generated audio with all its noise and distortion."
+results:
+  - value: "0.828"
+    label: "PLCC, against 0.816 for the baseline"
+  - value: "0.823"
+    label: "SRCC, against 0.812"
+  - value: "0.629"
+    label: "KRCC, against 0.613"
+stack: ["Python", "PyTorch", "Transformers", "MFCC", "Mel spectrogram", "Chroma CQT"]
+links:
+  repo: https://github.com/dakshigoel22/audio-quality-assessment
+rolePending: true
+featured: false
+---
+A transformer that predicts a quality score from 1 to 5, trained on 2,075 audio samples from the dataset of Mumtaz et al.
+
+<Flow steps="Audio clip|MFCC, Mel and Chroma features|Dual-encoder cross attention|Quality score" />
+
+## Key decisions
+
+- **Add a second encoder.** Dual-encoder cross attention was added to the published baseline.
+- **Choose features by testing.** Ablations showed MFCC, then Mel spectrogram, then Chroma CQT carry the most signal.
+- **More is not better.** Adding further features to this small dataset lowered the scores.

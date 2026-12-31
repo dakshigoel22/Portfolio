@@ -1,0 +1,28 @@
+---
+title: "Underwater image enhancement"
+chapter: see
+order: 2
+hook: "Restoring colour and detail lost underwater"
+highlight: "31.83 dB PSNR, Indian patent"
+problem: "Underwater photos lose red light first, turn blue or green and blur. Both people and vision models then struggle to read them."
+results:
+  - value: "31.83 dB"
+    label: "PSNR"
+  - value: "0.948"
+    label: "SSIM"
+  - value: "4.284"
+    label: "UIQM, a colour and quality score"
+stack: ["Python", "PyTorch", "Encoder-decoder", "Attention fusion", "LAB and LCH loss"]
+links: {}
+role: "I designed the encoder-decoder network with attention-based fusion and integrated the multiscale colour loss."
+featured: true
+---
+An illumination-aware, multi-scale attention fusion model. The work is published in IEEE Transactions on Artificial Intelligence and granted Indian patent 202411053490.
+
+<Flow steps="Underwater image|Encoder|Attention-based fusion|Decoder|Restored image" />
+
+## Key decisions
+
+- **Watch the lighting.** The network takes illumination into account, because light falls off unevenly under water.
+- **Fuse several scales.** Attention-based fusion combines fine texture with the overall structure.
+- **Judge colour as people see it.** A multiscale loss in the LAB and LCH colour spaces pushes colour quality up.

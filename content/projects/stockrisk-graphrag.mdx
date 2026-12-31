@@ -1,0 +1,27 @@
+---
+title: "StockRisk GraphRAG"
+chapter: know
+order: 2
+hook: "News about one supplier, traced to the stocks it affects"
+highlight: "Knowledge-graph traversal with live alerts"
+problem: "A headline about a chip foundry rarely names the stocks you hold, so keyword alerts miss the exposure that runs through suppliers and competitors."
+results:
+  - value: "8"
+    label: "holdings tracked"
+  - value: "1 to 2"
+    label: "hops searched from the news to a holding"
+stack: ["Python", "FastAPI", "NetworkX", "Llama 3.3 on Groq", "Server-sent events", "vis.js", "yfinance"]
+links:
+  repo: https://github.com/dakshigoel22/GraphRAG
+featured: true
+---
+A monitoring app that keeps a graph of suppliers, customers, competitors, sectors, themes and places around a portfolio.
+
+<Flow steps="News feed|Extract companies|Walk the graph|Judge severity|Live alert" />
+
+## Key decisions
+
+- **Only known names.** Extracted companies are filtered against the graph, so the model cannot invent a ticker.
+- **Argue the other side.** The severity prompt has to give counter-arguments, such as diversification, to avoid overreaction.
+- **Cap weak links.** A path that runs only through a sector or theme is capped at severity 4 out of 10.
+- **Watch the budget.** A daily token limit stops the app from overspending its API key.

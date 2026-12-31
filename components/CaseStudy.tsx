@@ -1,4 +1,7 @@
 import { FiFileText, FiPlay, FiTarget, FiTool, FiTrendingUp, FiUser, FiGithub, FiBookOpen, FiLayers } from "react-icons/fi";
+import { Cover } from "@/components/critters/Cover";
+import { CREATURES } from "@/components/critters/creatures";
+import { Habitat } from "@/components/critters/Habitat";
 import { CHAPTERS } from "@/lib/chapters";
 import type { Project } from "@/lib/projects";
 
@@ -20,6 +23,13 @@ export function CaseStudy({ project: p, children, chart, example }: Props) {
       <p className="chip">{chapter.name}: {chapter.question}</p>
       <h1>{p.hook}</h1>
       <p className="mute">{p.title}</p>
+      {CREATURES[p.slug] && (
+        <figure className="art">
+          <Cover slug={p.slug} chapter={p.chapter} />
+          <figcaption><b>{CREATURES[p.slug].name}.</b> {CREATURES[p.slug].why}</figcaption>
+        </figure>
+      )}
+      <Habitat slugs={[p.slug]} />
       <Heading color="check" icon={<FiTarget />}>Problem</Heading>
       <p>{p.problem}</p>
       {p.body && (<><Heading color="see" icon={<FiLayers />}>What I built</Heading>{children}</>)}

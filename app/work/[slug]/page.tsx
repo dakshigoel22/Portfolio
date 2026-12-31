@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { CaseStudy } from "@/components/CaseStudy";
+import { Flow } from "@/components/mdx/Flow";
 import { Decide, Pipeline, RewardGates, RunChart } from "@/components/mdx/ZeroBluff";
 import { getProject, getProjects } from "@/lib/projects";
 
@@ -27,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!project) notFound();
   return (
     <CaseStudy project={project} {...EXTRAS[slug]}>
-      <MDXRemote source={project.body} components={{ Pipeline, RewardGates }} />
+      <MDXRemote source={project.body} components={{ Flow, Pipeline, RewardGates }} />
     </CaseStudy>
   );
 }

@@ -1,0 +1,26 @@
+---
+title: "LLM fingerprinting"
+chapter: check
+order: 1
+hook: "Telling 7 LLMs and humans apart by writing style"
+highlight: "82% accuracy across 8 classes"
+problem: "Text from a model and text from a person can look alike. Can the writer be identified from style alone?"
+results:
+  - value: "82%"
+    label: "accuracy across 8 authors"
+  - value: "8,000"
+    label: "samples from 1,000 prompts"
+stack: ["Python", "TensorFlow", "scikit-learn", "NLTK", "Langdetect", "MGTBench"]
+links:
+  repo: https://github.com/dakshigoel22/602_datascience_project
+featured: true
+---
+Seven language models and one human author, across news, encyclopedia and essay writing.
+
+<Flow steps="Text|Style and meaning features|Deep neural network|Which author" />
+
+## Key decisions
+
+- **Read the style.** Lexical, syntactic, readability and structural features stand in for the raw text.
+- **Keep prompts in mind.** The prompt shapes the style too, so it is treated as a confounder.
+- **Find the strongest clue.** Perplexity turned out to be a key feature.

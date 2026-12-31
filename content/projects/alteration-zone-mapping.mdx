@@ -1,0 +1,27 @@
+---
+title: "Alteration zone mapping"
+chapter: see
+order: 5
+hook: "Finding mineral zones from satellite images"
+highlight: "98.4% accuracy, MIGARS 2024"
+problem: "Zones where rock has been chemically altered can point to mineral deposits. Surveying them on foot is slow, and satellite bands are hard to read by eye."
+results:
+  - value: "98.4%"
+    label: "accuracy with the CNN"
+  - value: "3"
+    label: "alteration mineral zones"
+stack: ["Python", "CNN", "SVM", "MLP", "PCA", "Landsat 8 and 9", "ASTER"]
+links:
+  repo: https://github.com/dakshigoel22/deeplearning_alteration_zones
+  paper: https://ieeexplore.ieee.org/document/10544529
+role: "I preprocessed the spectral data with PCA and trained the CNN to identify the three alteration zones."
+featured: false
+---
+Deep learning on Landsat 8, Landsat 9 and ASTER data over Broken Hill, Australia, compared with conventional machine learning.
+
+<Flow steps="Satellite bands|Reduce with PCA|CNN|Mineral zone map" />
+
+## Key decisions
+
+- **Compress the bands.** PCA cuts the spectral data down before classification.
+- **Compare fairly.** The CNN was tested against an SVM and an MLP on the same three satellites, and did better.

@@ -1,0 +1,26 @@
+---
+title: "FinComplaint AI"
+chapter: rules
+order: 1
+hook: "Consumer complaints triaged with a compliance check"
+highlight: "Agents with a compliance audit loop"
+problem: "Banks must answer complaints quickly and within the rules. A fluent reply that breaks a rule is worse than a slow one."
+results:
+  - value: "10,000"
+    label: "CFPB complaints in the dev, holdout and demo splits"
+stack: ["Python", "LangGraph", "Groq", "ChromaDB", "MCP", "SQLite", "Pydantic"]
+links:
+  repo: https://github.com/dakshigoel22/Consumer-Complaints-Classification-Agentic-Pipeline
+rolePending: true
+featured: true
+---
+A team pipeline that turns a complaint into a recommended action that can be explained.
+
+<Flow steps="Remove personal data|Classify|Find root cause|Plan remedy|Write reply|Compliance audit" />
+
+## Key decisions
+
+- **Scrub first.** Personal information is removed before any model sees the text.
+- **Send doubts to people.** Classification is strict, with a route to human review.
+- **Audit before answering.** The reply is checked for compliance and rewritten if it fails.
+- **Log every step.** Each decision is written to an audit database.

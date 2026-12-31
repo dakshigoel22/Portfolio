@@ -5,7 +5,7 @@ import type { Project } from "@/lib/projects";
 
 const base: Project = {
   slug: "x", title: "X", chapter: "know", hook: "A hook", problem: "A problem", results: [], stack: [],
-  links: {}, featured: false, rolePending: false, body: "",
+  links: {}, featured: false, highlight: "h", order: 1, rolePending: false, body: "",
 };
 const html = (p: Partial<Project>) => renderToStaticMarkup(<CaseStudy project={{ ...base, ...p }} />);
 

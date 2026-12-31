@@ -8,6 +8,8 @@ const schema = z.strictObject({
   title: z.string().min(1),
   chapter: z.enum(CHAPTERS.map((c) => c.id) as [ChapterId, ...ChapterId[]]),
   hook: z.string().min(1),
+  highlight: z.string().min(1),
+  order: z.number().default(99),
   problem: z.string().min(1),
   results: z.array(z.strictObject({ value: z.string(), label: z.string() })),
   stack: z.array(z.string()),
@@ -31,7 +33,7 @@ export function getProjects(dir: string = DIR): Project[] {
       if (!parsed.success) throw new Error(`${file}: ${z.prettifyError(parsed.error)}`);
       return { ...parsed.data, slug: file.slice(0, -4), body: content.trim() };
     })
-    .sort((a, b) => order.indexOf(a.chapter) - order.indexOf(b.chapter) || a.title.localeCompare(b.title));
+    .sort((a, b) => order.indexOf(a.chapter) - order.indexOf(b.chapter) || a.order - b.order || a.title.localeCompare(b.title));
 }
 
 export function getProject(slug: string, dir: string = DIR): Project | undefined {

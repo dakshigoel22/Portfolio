@@ -1,0 +1,27 @@
+---
+title: "Age and gender from surveillance video"
+chapter: see
+order: 3
+hook: "Reading age and gender from faces a few pixels wide"
+highlight: "1st at Inter-IIT Tech Meet"
+problem: "Faces in shop, mall and hospital cameras are small and blurry, too poor for an ordinary age or gender model."
+results:
+  - value: "1st"
+    label: "at Inter-IIT Tech Meet, across 23 IITs"
+  - value: "+0.1"
+    label: "F1 with the hybrid face pipeline"
+stack: ["Python", "ESRGAN", "RetinaFace", "TensorFlow"]
+links:
+  repo: https://github.com/dakshigoel22/BOSCH-Mid-Prep-IIT-Jammu
+role: "I developed the ESRGAN-based data pipeline for low-quality video and integrated RetinaFace with the regression and classification models."
+featured: false
+---
+A team entry to the Bosch problem statement at Inter-IIT Tech Meet. It restores each face before trying to read it.
+
+<Flow steps="Video frame|Find faces (RetinaFace)|Super-resolve (ESRGAN)|Classify and regress|Age and gender" />
+
+## Key decisions
+
+- **Fix the picture first.** Super-resolution gives the age and gender models a clearer face.
+- **Two views of age.** A classification model and a regression model are combined with a weighted average.
+- **Run anywhere.** The script uses a GPU if there is one and falls back to the CPU.

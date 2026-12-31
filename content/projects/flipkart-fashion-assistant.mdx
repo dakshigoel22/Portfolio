@@ -1,0 +1,23 @@
+---
+title: "Conversational fashion assistant"
+chapter: know
+order: 3
+hook: "Outfit suggestions from a conversation"
+highlight: "Text-to-SQL and recommendations"
+problem: "Shoppers describe what they want in their own words. Product filters cannot take in a person, an occasion and current trends at once."
+results: []
+stack: ["Python", "Django", "React", "PostgreSQL", "Redis", "LLaMA 2"]
+links:
+  repo: https://github.com/dakshigoel22/FlipkartGrid5
+rolePending: true
+featured: false
+---
+A team web app built for Flipkart Grid 5.0. You describe yourself and what you are looking for, and it recommends an outfit.
+
+<Flow steps="Your request|Look up your history (Text-to-SQL)|Fetch trends (Redis)|Fine-tuned LLaMA 2|Outfit" />
+
+## Key decisions
+
+- **Use what is known.** A text-to-SQL step reads user data from PostgreSQL.
+- **Keep trends current.** Fashion trends are scraped, embedded and stored in a Redis vector store.
+- **Tune for the task.** LLaMA 2 was fine-tuned on a custom product dataset.
