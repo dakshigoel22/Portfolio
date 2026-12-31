@@ -63,7 +63,7 @@ export function Chat({ id }: { id: string }) {
         <input id={id} value={text} maxLength={300} onChange={(e) => setText(e.target.value)} placeholder="Ask a question" />
         <button type="submit" disabled={busy} aria-label="Send"><FiSend aria-hidden /></button>
       </form>
-      <small>AI answers can be wrong. Follow the links to check.</small>
+      <small>Answers come from this site and can be wrong. Follow the links to check.</small>
     </div>
   );
 }

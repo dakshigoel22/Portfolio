@@ -1,4 +1,4 @@
-import { buildCorpus, cleanHistory, localAnswer, rank, UNKNOWN } from "@/lib/ask";
+import { buildCorpus, cleanHistory, localAnswer, retrieve, UNKNOWN } from "@/lib/ask";
 
 // A small per-instance cap so one visitor cannot run up the model bill.
 const hits = new Map<string, number[]>();
@@ -21,15 +21,13 @@ export async function POST(req: Request) {
   const message = typeof data?.message === "string" ? data.message.trim().slice(0, 300) : "";
   if (!message) return Response.json({ error: "Type a question first." }, { status: 400 });
 
-  const local = localAnswer(message, corpus);
+  const history = cleanHistory(data.history);
+  const local = localAnswer(message, corpus, history);
   const key = process.env.GROQ_API_KEY;
   if (!key) return Response.json(local);
 
-  // Follow-ups like "what did it use?" need the previous question to retrieve well.
-  const history = cleanHistory(data.history);
-  const last = history.filter((m) => m.role === "user").at(-1)?.content ?? "";
-  const found = rank(`${message} ${last}`, corpus, 4);
-  if (!found.length) return Response.json({ reply: UNKNOWN, sources: [] });
+  const found = retrieve(message, corpus, history, 4);
+  if (!found.length) return Response.json(local);
 
   try {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {

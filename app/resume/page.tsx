@@ -15,7 +15,8 @@ export default function Resume() {
   return (
     <main className="page">
       <h1>Resume</h1>
-      <p>The short version is on this page. Open a role to read it.</p>
+      <p className="print-only">Dakshi Goel. dakshi22@umd.edu. github.com/dakshigoel22. linkedin.com/in/dakshi-iit</p>
+      <p className="no-print">The short version is on this page. Open a role to read it.</p>
 
       <h2 style={c("act")}><span className="ic" aria-hidden><FiBriefcase /></span>Experience</h2>
       {EXPERIENCE.map((r, i) => (
