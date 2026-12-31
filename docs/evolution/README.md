@@ -5,6 +5,8 @@
 - Source commit: `efa15a1e008700e34958d7b6aa7d4e3a806b197a` (`main`). The full code stays in git history.
 - Changes made to the copy: routes live under `/v1`, the Chat page is removed, a link to the new
   site is added, and the Real Brokerage figure reads "retrieval accuracy".
+- The resume PDF was removed from the copy, so the old Resume page cannot preview it, and
+  links to the file lead to the new Resume page.
 
 ## Rebuild
 
