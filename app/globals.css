@@ -177,3 +177,4 @@ html,body{background:#fff;color:#000}main *{color:#000!important}summary::after{
 @media(max-width:620px){.parade .walker:nth-child(n+7){display:none}.hero h1{font-size:36px}}
 @media(scripting:none){.reveal{opacity:1;transform:none}}
 @media(max-width:620px){.fab.tuck{visibility:hidden}}
+.highlights{display:grid;gap:14px;margin-bottom:28px}ul.awards{list-style:none;padding:0;margin:0}ul.awards svg{color:var(--c);margin-right:6px}

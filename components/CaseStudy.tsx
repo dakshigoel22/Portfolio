@@ -33,7 +33,7 @@ export function CaseStudy({ project: p, children, chart, example }: Props) {
       <Habitat slugs={[p.slug]} />
       <Heading color="check" icon={<FiTarget />}>Problem</Heading>
       <p>{p.problem}</p>
-      {p.body && (<><Heading color="see" icon={<FiLayers />}>{p.rolePending && !p.role ? "What was built" : "What I built"}</Heading>{children}</>)}
+      {p.body && (<><Heading color="see" icon={<FiLayers />}>{p.role ? "What I built" : "What was built"}</Heading>{children}</>)}
       <Heading color="know" icon={<FiTrendingUp />}>Results</Heading>
       {p.results.length > 0 ? (
         <>
@@ -51,12 +51,7 @@ export function CaseStudy({ project: p, children, chart, example }: Props) {
       {demo && (<><Heading color="see" icon={<FiPlay />}>Demo</Heading><p><a className="btn" href={demo} target="_blank" rel="noreferrer">Open the demo</a></p></>)}
       {deck && (<><Heading color="rules" icon={<FiFileText />}>Deck</Heading><p><a className="btn" href={deck} target="_blank" rel="noreferrer">Open the presentation</a></p></>)}
       {!deck && !demo && (<><Heading color="rules" icon={<FiFileText />}>Slides</Heading><p><Link className="btn" href={`/work/${p.slug}/slides`}>View the slides</Link></p></>)}
-      {(p.role || p.rolePending) && (
-        <>
-          <Heading color="act" icon={<FiUser />}>My role and team</Heading>
-          {p.role ? <p>{p.role}</p> : <div className="todo">To be confirmed.</div>}
-        </>
-      )}
+      {p.role && (<><Heading color="act" icon={<FiUser />}>My role and team</Heading><p>{p.role}</p></>)}
       {(p.stack.length > 0 || repo || paper) && (
         <>
           <Heading color="know" icon={<FiTool />}>Stack and links</Heading>

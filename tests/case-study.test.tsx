@@ -5,7 +5,7 @@ import type { Project } from "@/lib/projects";
 
 const base: Project = {
   slug: "x", title: "X", chapter: "know", hook: "A hook", problem: "A problem", results: [], stack: [],
-  links: {}, featured: false, highlight: "h", order: 1, rolePending: false, body: "",
+  links: {}, featured: false, highlight: "h", order: 1, body: "",
 };
 const html = (p: Partial<Project>) => renderToStaticMarkup(<CaseStudy project={{ ...base, ...p }} />);
 
@@ -22,10 +22,6 @@ test("no role, links or results: no empty headings, and results are said to be m
   expect(out).toContain('href="/work/x/slides"');
 });
 
-test("a pending role shows a placeholder", () => {
-  expect(html({ rolePending: true })).toContain("To be confirmed");
-});
-
 test("sections follow the spec order, with the chart inside Results", () => {
   const out = renderToStaticMarkup(
     <CaseStudy project={{ ...base, results: [{ value: "1", label: "l" }], role: "r", stack: ["s"], body: "b" }} chart={<p>CHART</p>}>
@@ -36,7 +32,10 @@ test("sections follow the spec order, with the chart inside Results", () => {
   expect(at.every((n, i) => n > -1 && (i === 0 || n > at[i - 1]))).toBe(true);
 });
 
-test("unconfirmed team work is not claimed as mine alone", () => {
-  expect(html({ rolePending: true, body: "b" })).toContain("What was built");
+test("without a confirmed role there is no role section and no claim of solo work", () => {
+  const out = html({ body: "b" });
+  expect(out).toContain("What was built");
+  expect(out).not.toContain("My role and team");
+  expect(out).not.toContain("To be confirmed");
   expect(html({ role: "r", body: "b" })).toContain("What I built");
 });

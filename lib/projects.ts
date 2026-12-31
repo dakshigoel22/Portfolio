@@ -15,7 +15,6 @@ const schema = z.strictObject({
   stack: z.array(z.string()),
   links: z.strictObject({ repo: z.url().optional(), paper: z.url().optional(), demo: z.url().optional(), deck: z.url().optional() }),
   role: z.string().optional(),
-  rolePending: z.boolean().default(false),
   featured: z.boolean(),
 });
 

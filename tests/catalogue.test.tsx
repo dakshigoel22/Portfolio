@@ -7,9 +7,9 @@ import { storyCards } from "@/lib/cards";
 import { getProjects } from "@/lib/projects";
 
 const SLUGS = [
-  "age-gender-detection", "alteration-zone-mapping", "audio-quality-assessment", "bagwati-travel-planner", "buildingbobs",
+  "age-gender-detection", "alteration-zone-mapping", "audio-quality-assessment", "bagwati-travel-planner", 
   "claude-style-agent", "fincomplaint-ai", "flipkart-fashion-assistant", "llm-fingerprinting", "medbill-advocate",
-  "mock-interview-agent", "progresspulse", "rl-tutorials", "security-agents-benchmark", "stockrisk-graphrag", "underwater-3d-reconstruction", "underwater-image-enhancement",
+  "mock-interview-agent", "rl-tutorials", "stockrisk-graphrag", "underwater-3d-reconstruction", "underwater-image-enhancement",
   "voice-real-estate-search", "zero-bluff-rag",
 ];
 
@@ -38,8 +38,4 @@ test("home shows featured projects in every chapter, with the chapter totals", (
   for (const s of Object.values(shelves)) expect(s.cards.length).toBeGreaterThan(0);
   expect(Object.values(shelves).flatMap((s) => s.cards.map((c) => c.slug)).sort()).toEqual(projects.filter((p) => p.featured).map((p) => p.slug).sort());
   expect(Object.values(shelves).reduce((n, s) => n + s.total, 0)).toBe(projects.length);
-});
-
-test("every project says who did the work, or that it is still to be confirmed", () => {
-  for (const p of getProjects()) expect(Boolean(p.role) || p.rolePending, p.slug).toBe(true);
 });

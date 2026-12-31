@@ -1,4 +1,5 @@
 import { Chat } from "@/components/Chat";
+import { Highlights } from "@/components/Highlights";
 import { Habitat } from "@/components/critters/Habitat";
 import { storyCards } from "@/lib/cards";
 import { getProjects } from "@/lib/projects";
@@ -37,6 +38,7 @@ export default function Home() {
       }
       ask={
         <>
+          <Highlights />
           <h2>Ask about my work</h2>
           <Chat id="ask-home" />
         </>
