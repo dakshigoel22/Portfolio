@@ -178,3 +178,4 @@ html,body{background:#fff;color:#000}main *{color:#000!important}summary::after{
 @media(scripting:none){.reveal{opacity:1;transform:none}}
 @media(max-width:620px){.fab.tuck{visibility:hidden}}
 .highlights{display:grid;gap:14px;margin-bottom:28px}ul.awards{list-style:none;padding:0;margin:0}ul.awards svg{color:var(--c);margin-right:6px}
+.chips>.chip{white-space:normal!important;max-width:100%}
