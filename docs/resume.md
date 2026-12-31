@@ -10,7 +10,7 @@
 ## Education
 
 ### University of Maryland, College Park
-MS in Data Science | Expected May 2026 | GPA: 4.0/4.0
+MS in Data Science | Expected May 2027 | GPA: 4.0/4.0
 
 <!-- Add: relevant coursework, thesis topic if any -->
 

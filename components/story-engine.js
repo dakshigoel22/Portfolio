@@ -2,7 +2,7 @@
 // One shape per chapter; returns a function that stops the animation and removes what it added.
 export function startStory(c, sections, rail, colors, counts) {
 const COL = colors;
-var NOTE=["","A shape comes into focus out of murky water.","The answer is tied to a line in the source. No line, no answer.","A request is planned, sent to a tool, then answered.","A lens sweeps the code and catches the bugs.","Every answer is weighed against the rules."];
+var NOTE=["","A shape comes into focus out of murky water.","The answer is tied to a line in the source. No line, no answer.","A request is planned, sent to a tool, then answered.","A lens sweeps the text and picks out the author.","Every answer is weighed against the rules."];
 var hover=-1;
 sections.forEach(function (el) {
   el.querySelectorAll("article").forEach(function (x, j) {
@@ -65,7 +65,7 @@ var TAGS=[[],
  [["murky input, restored",at(0,118)]],
  [["answer",at(0,-148)],["evidence",at(178,62)]],
  [["request",at(-190,105)],["plan",at(-65,-102)],["use a tool",at(65,122)],["reply",at(190,-102)]],
- [["bug found",function(t){var L=lens(t);return [L[0],L[1]-90,18]}]],
+ [["author found",function(t){var L=lens(t);return [L[0],L[1]-90,18]}]],
  [["the answer",function(t){var z=tilt_(t);return [-140,70-140*Math.sin(z),0]}],["the rules",function(t){var z=tilt_(t);return [140,70+140*Math.sin(z),0]}]]];
 var tags=[0,1,2,3].map(function(){var d=document.createElement("div");d.className="tag";d.setAttribute("aria-hidden","true");document.body.appendChild(d);return d});
 var cap=document.createElement("p");cap.className="cap";document.body.appendChild(cap);

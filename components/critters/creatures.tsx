@@ -122,18 +122,6 @@ export const CREATURES: Record<string, Creature> = {
       ))}
     </>),
   },
-  "claude-style-agent": {
-    name: "Hermit crab", chapter: "act", alt: "A hermit crab carrying a toolbox for a shell",
-    why: "A small body with a well-built shell around it: the harness around a small model.",
-    art: (<>
-      <path d="M8 34V18h28v16z" fill={soft} stroke="var(--c)" strokeWidth="2" />
-      <path d="M16 18v-6h12v6M8 25h28" {...line} strokeWidth="2.500" />
-      <path className="leg" d="M24 34l-6 11m14-11 0 11" {...line} /><path className="leg late" d="M38 34l5 11" {...line} />
-      <ellipse cx="39" cy="32" rx="11" ry="8" fill="var(--c)" />
-      <path d="M43 26v-9m6 10 3-9" {...line} strokeWidth="2" />{eye(43, 15)}{eye(52, 16)}
-      <path className="flap" d="M47 34q10-6 14 2-4-2-6 1 3 1 4 4-8 3-12-7z" fill="var(--c)" />
-    </>),
-  },
   "mock-interview-agent": {
     name: "Parrot", chapter: "act", alt: "A parrot speaking into a microphone",
     why: "It listens, then asks the next question out loud.",

@@ -5,7 +5,7 @@ import { NOW } from "@/content/now";
 const AWARDS = [
   "Gold medal, highest CGPA in Electrical Engineering",
   "1st at Inter-IIT Tech Meet",
-  "2nd at Flipkart Grid",
+  "2nd, Flipkart Grid Robotics Challenge",
   "Winner, Real Brokerage AI hackathon",
 ];
 const c = (name: string) => ({ "--c": `var(--${name})` }) as React.CSSProperties;

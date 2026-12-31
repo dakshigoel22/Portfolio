@@ -68,3 +68,7 @@ test("asking who Dakshi is gets an introduction", () => {
 test("current work includes the research, not only the teaching role", () => {
   expect(ask("What is Dakshi working on now?").reply).toContain("VGGT");
 });
+
+test.each([["How accurate is the LLM fingerprinting model?", "82%"], ["What awards has Dakshi won?", "Flipkart Grid Robotics Challenge"]])("%s", (q, expected) => {
+  expect(ask(q).reply).toContain(expected);
+});

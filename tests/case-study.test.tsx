@@ -13,10 +13,10 @@ test("shows the chapter question", () => {
   expect(html({})).toContain("Are its answers grounded in real evidence?");
 });
 
-test("no role, links or results: no empty headings, and results are said to be missing", () => {
+test("no role, links or results: no empty headings", () => {
   const out = html({});
   expect(out).not.toContain("My role");
-  expect(out).toContain("No measured results");
+  expect(out).not.toContain(">Results<");
   expect(out).not.toContain(">Deck<");
   expect(out).not.toContain(">Demo<");
   expect(out).toContain('href="/work/x/slides"');

@@ -11,7 +11,7 @@ import { HEADLINE, SUB } from "@/lib/chapters";
 const RESULTS = [
   ["97.3%", "abstention on HotpotQA"],
   ["31.83 dB", "PSNR, underwater enhancement"],
-  ["2nd of 9,000+", "teams, Flipkart Grid"],
+  ["2nd of 9,000+", "teams, Flipkart Grid Robotics Challenge"],
 ];
 const TOOLS = ["Python", "PyTorch", "FastAPI", "Docker", "AWS", "PostgreSQL", "OpenAI", "MLflow", "LangGraph", "FAISS"];
 

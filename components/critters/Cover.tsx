@@ -67,14 +67,6 @@ const SCENES: Record<string, React.ReactNode> = {
       <path key={x} d={`M${x} ${y}c-12-14-12-28 0-28s12 14 0 28z`} fill="#fff" fillOpacity=".85" />
     ))}
   </>),
-  "claude-style-agent": (<>
-    {["model", "tools", "memory", "verifier"].map((t, i) => (
-      <g key={t} className="bob" style={{ animationDelay: `${-i * 0.4}s` }}>
-        <rect x={220 + (i % 2) * 14} y={146 - i * 36} width="130" height="30" rx="8" fill="var(--c)" fillOpacity={0.12 + i * 0.07} stroke="var(--c)" />
-        <text x={285 + (i % 2) * 14} y={166 - i * 36} fontSize="15" textAnchor="middle" fill="#fff">{t}</text>
-      </g>
-    ))}
-  </>),
   "mock-interview-agent": (<>
     <path d="M196 40h120v54h-92l-18 16v-16h-10z" fill="var(--c)" fillOpacity=".2" stroke="var(--c)" />
     <path d="M372 112H256v50h88l18 16v-16h10z" fill="#fff" fillOpacity=".08" stroke="var(--c)" />

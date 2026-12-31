@@ -10,7 +10,7 @@ const STOP = new Set(
   "a an and are as at be been by can did do does for from has have her his how i in is it its me my of on or our she tell that the their them they this to was were what when where which who why with you your about dakshi goel like today please much more use used make made give work project".split(" "),
 );
 const words = (s: string) =>
-  (s.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => !STOP.has(w)).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
+  (s.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => !STOP.has(w)).map((w) => (w === "accurate" ? "accuracy" : w.length > 3 ? w.replace(/s$/, "") : w));
 
 // The same facts the Resume, About and Contact pages state.
 const FACTS = {
@@ -18,7 +18,7 @@ const FACTS = {
   about: { title: "About", href: "/about", text: "Dakshi Goel is an MS Data Science student at the University of Maryland with an AI and GenAI engineering background, working on AI that people can rely on." },
   education: { title: "Education", href: "/resume", text: "M.S. in Data Science at the University of Maryland, College Park, 2025 to 2027, GPA 4.0 / 4.0. B.Tech in Electrical Engineering and Computer Science from IIT Jammu, 2020 to 2024, GPA 3.48 / 4.0." },
   skills: { title: "Skills", href: "/resume", text: "Python, C++, SQL, PyTorch, TensorFlow, Transformers, LangChain, LangGraph, LangFuse, FAISS, OpenAI, FastAPI, Docker, AWS, MLflow, PostgreSQL." },
-  awards: { title: "Recognition", href: "/about", text: "Gold medal: Smt. Godavari Devi Award, highest CGPA in Electrical Engineering. 1st at Inter-IIT Tech Meet, 2nd at Flipkart Grid, winner of the Real Brokerage AI hackathon." },
+  awards: { title: "Recognition", href: "/about", text: "Gold medal: Smt. Godavari Devi Award, highest CGPA in Electrical Engineering. 1st at Inter-IIT Tech Meet, 2nd in the Flipkart Grid Robotics Challenge, winner of the Real Brokerage AI hackathon." },
   jobs: { title: "Open roles", href: "/contact", text: "Open to AI and ML engineering, generative AI research and data science roles. Email dakshi22@umd.edu." },
   research: { title: "Research", href: "/research", text: "Underwater image enhancement in IEEE Transactions on Artificial Intelligence (Indian patent 202411053490). Geological alteration zone mapping at MIGARS 2024. In progress: underwater 3D reconstruction at UMD." },
 };

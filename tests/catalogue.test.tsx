@@ -8,7 +8,7 @@ import { getProjects } from "@/lib/projects";
 
 const SLUGS = [
   "age-gender-detection", "alteration-zone-mapping", "audio-quality-assessment", "bagwati-travel-planner", 
-  "claude-style-agent", "fincomplaint-ai", "flipkart-fashion-assistant", "llm-fingerprinting", "medbill-advocate",
+  "fincomplaint-ai", "flipkart-fashion-assistant", "llm-fingerprinting", "medbill-advocate",
   "mock-interview-agent", "rl-tutorials", "stockrisk-graphrag", "underwater-3d-reconstruction", "underwater-image-enhancement",
   "voice-real-estate-search", "zero-bluff-rag",
 ];
